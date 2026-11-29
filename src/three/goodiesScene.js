@@ -877,7 +877,7 @@ function buildPhotoPrint(ctx) {
   const body = new THREE.ExtrudeGeometry(roundedRectShape(W, H, 0.03), { depth: 0.02, bevelEnabled: false, curveSegments: 8 })
   body.translate(0, 0, -0.01)
   group.add(new THREE.Mesh(body, new THREE.MeshPhysicalMaterial({ color: 0xf7f4ee, roughness: 0.55 })))
-  const front = makePrint(ctx, 600, 720, (g, w) => {
+  const front = makePrint(ctx, 600, 720, (g, w, h) => {
     g.fillStyle = '#f7f4ee'
     g.fillRect(0, 0, w, h)
     aerialShot(g, 36, 36, w - 72, w - 72, 3)
