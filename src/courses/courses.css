@@ -1938,17 +1938,3 @@
 .cs-form .cs-field textarea:hover {
   border-color: rgba(244, 236, 228, 0.5);
 }
-
-/* Live 3D drone in the journey (CourseDroneJourney.jsx) */
-.cs-journey-drone {
-  pointer-events: auto;
-}
-.cs-journey-3d {
-  position: absolute;
-  inset: -2% 4%;
-}
-.cs-journey-3d canvas {
-  display: block;
-  width: 100% !important;
-  height: 100% !important;
-}

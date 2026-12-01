@@ -36,7 +36,7 @@ export function mountHero(container, { dark = false, labels = [], modelUrl = '/m
   let disposed = false
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
   renderer.localClippingEnabled = true
@@ -61,6 +61,29 @@ export function mountHero(container, { dark = false, labels = [], modelUrl = '/m
   under.position.set(0, -4, 2)
   scene.add(under)
   scene.add(new THREE.HemisphereLight(0xffffff, 0x30343a, 0.35))
+  // Top light: a soft overhead fill that makes the shell and carbon glint
+  const top = new THREE.SpotLight(0xffffff, 26, 14, Math.PI / 5, 0.85, 1.4)
+  top.position.set(0.6, 6, 1.6)
+  scene.add(top, top.target)
+
+  // Soft ground glow under the drone: a warm halo on dark, a contact shadow on light
+  const glowTex = (() => {
+    const c = document.createElement('canvas')
+    c.width = c.height = 256
+    const g = c.getContext('2d')
+    const r = g.createRadialGradient(128, 128, 0, 128, 128, 128)
+    r.addColorStop(0, 'rgba(255,255,255,1)')
+    r.addColorStop(0.35, 'rgba(255,255,255,0.45)')
+    r.addColorStop(1, 'rgba(255,255,255,0)')
+    g.fillStyle = r
+    g.fillRect(0, 0, 256, 256)
+    return new THREE.CanvasTexture(c)
+  })()
+  const halo = new THREE.Mesh(
+    new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false, opacity: 0 })
+  )
+  halo.renderOrder = -1
 
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100)
   const rig = new THREE.Group()
@@ -166,6 +189,9 @@ export function mountHero(container, { dark = false, labels = [], modelUrl = '/m
     rig.updateMatrixWorld(true)
     const all = new THREE.Box3().setFromObject(model)
     bounds = { top: all.max.y + 0.05, bottom: all.min.y - 0.05 }
+    halo.scale.set(SPAN * 1.5, 1, SPAN * 1.1)
+    halo.position.y = all.min.y - 0.22
+    rig.add(halo)
     const local = (v) => rig.worldToLocal(v)
     if (groups.airframe) {
       const b = new THREE.Box3().setFromObject(groups.airframe)
@@ -225,6 +251,10 @@ export function mountHero(container, { dark = false, labels = [], modelUrl = '/m
     blueprint.set(isDark ? 0x6fb6ff : 0x2563b8)
     edges.forEach(({ line }) => line.material.color.copy(blueprint))
     renderer.toneMappingExposure = isDark ? 1.25 : 1.05
+    halo.material.color.set(isDark ? 0xff7a3a : 0x1a1c20)
+    halo.material.blending = isDark ? THREE.AdditiveBlending : THREE.NormalBlending
+    halo.material.opacity = isDark ? 0.22 : 0.28
+    halo.material.needsUpdate = true
   }
   setTheme(dark)
 
