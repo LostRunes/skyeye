@@ -2,26 +2,25 @@ import { useEffect, useRef } from 'react'
 import { CDN } from '../cdn'
 import { useImageSequence } from '../hooks/useImageSequence'
 
-// The photo-real drone (rendered frame sequences on ImageKit): it assembles
-// part by part, then hovers in flight on a gentle back-and-forth loop.
+// The photo-real drone (rendered frame sequences on ImageKit), scrubbed by
+// scroll: progressRef.current (0..1) runs the assembly, then the flight.
 // Draws into a canvas that fills its parent; the drone sits in the right part
 // of the box on wide screens and across the top on phones.
 const SEQUENCES = [
   { key: 'assembly', folder: `${CDN}/frames2`, count: 90 },
   { key: 'flight', folder: `${CDN}/frames`, count: 57 },
 ]
-const FPS = 22
+const SPLIT = 0.55 // share of the scroll spent on the assembly
 
-export default function FrameDrone() {
+export default function FrameDrone({ progressRef }) {
   const canvasRef = useRef(null)
   const { images } = useImageSequence(SEQUENCES, true)
 
   useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return undefined
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let raf = 0
-    let start = 0
+    let shown = -1
     let visible = true
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting))
     io.observe(canvas)
@@ -33,23 +32,20 @@ export default function FrameDrone() {
       }
       return null
     }
-    const draw = (now) => {
+    const draw = () => {
       raf = requestAnimationFrame(draw)
       if (!visible) return
-      const ready = images.assembly.filter(Boolean).length
-      if (ready < 12) return // wait for a usable spread of frames
-      if (!start) start = now
-      const f = ((now - start) / 1000) * FPS
+      const p = progressRef?.current ?? 0
       const A = images.assembly.length
       const F = images.flight.length
       let img
-      if (reduced) img = nearest(images.flight, 0) || nearest(images.assembly, A - 1)
-      else if (f < A) img = nearest(images.assembly, Math.floor(f))
-      else {
-        // flight: ping-pong so the loop never jumps
-        const t = Math.floor(f - A) % (F * 2 - 2)
-        img = nearest(images.flight, t < F ? t : F * 2 - 2 - t) || nearest(images.assembly, A - 1)
-      }
+      if (p < SPLIT) img = nearest(images.assembly, Math.round((p / SPLIT) * (A - 1)))
+      else img = nearest(images.flight, Math.round(((p - SPLIT) / (1 - SPLIT)) * (F - 1))) || nearest(images.assembly, A - 1)
+      const key = img ? img.src : ''
+      const rect0 = canvas.getBoundingClientRect()
+      const sig = `${key}|${rect0.width}|${rect0.height}`
+      if (sig === shown) return // nothing changed since the last draw
+      shown = sig
       const rect = canvas.getBoundingClientRect()
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       const W = Math.round(rect.width * dpr)
@@ -77,7 +73,7 @@ export default function FrameDrone() {
       cancelAnimationFrame(raf)
       io.disconnect()
     }
-  }, [images])
+  }, [images, progressRef])
 
   return <canvas ref={canvasRef} className="frame-drone" aria-hidden="true" />
 }

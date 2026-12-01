@@ -323,3 +323,17 @@
   height: 100%;
   display: block;
 }
+
+/* Home hero is pinned while the drone is scrubbed (CadHero.jsx) */
+.cad-hero-track {
+  position: relative;
+  height: 240vh;
+}
+.cad-hero-track > .cad-hero {
+  position: sticky;
+  top: 4rem;
+  height: calc(100svh - 4rem);
+}
+.cad-hero-track .cad-hero-canvas {
+  cursor: default;
+}
