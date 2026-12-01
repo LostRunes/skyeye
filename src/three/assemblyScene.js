@@ -57,7 +57,7 @@ function explodeOffset(part, pos) {
   }
 }
 
-export function mountAssembly(container, { dark = false, modelUrl = '/models/quad-assembly.glb' } = {}) {
+export function mountAssembly(container, { dark = false, modelUrl = '/models/quad-assembly.glb', exit = 'up' } = {}) {
   let disposed = false
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
@@ -219,6 +219,7 @@ export function mountAssembly(container, { dark = false, modelUrl = '/models/qua
   let spinSpeed = 0
   const flyRight = new THREE.Vector3()
   const flyBack = new THREE.Vector3()
+  const flyUp = new THREE.Vector3()
   const aim = new THREE.Vector3()
   const aimDir = new THREE.Vector3()
   const clock = new THREE.Clock()
@@ -282,7 +283,15 @@ export function mountAssembly(container, { dark = false, modelUrl = '/models/qua
     camera.lookAt(lx * Math.cos(az), (wide ? 0.1 : -0.12) + lift * 0.5, -lx * Math.sin(az))
     rig.position.set(0, lift * 0.7 + hover, 0)
     rig.rotation.set(lift * 0.06, lift * 0.5, -lift * 0.08)
-    if (out > 0) {
+    if (out > 0 && exit === 'down') {
+      // Home page: nose down and dive out of the bottom of the frame, towards
+      // the services below, where the page's flying drone picks it up
+      camera.updateMatrixWorld()
+      const up = flyUp.setFromMatrixColumn(camera.matrixWorld, 1)
+      const back = flyBack.setFromMatrixColumn(camera.matrixWorld, 2)
+      rig.position.addScaledVector(up, -out * (wide ? 9 : 7)).addScaledVector(back, out * 1.5)
+      rig.rotation.x += Math.min(outT * 2, 1) * 0.55
+    } else if (out > 0) {
       // Fly-out direction in screen terms: right, up and away from the camera
       camera.updateMatrixWorld()
       const right = flyRight.setFromMatrixColumn(camera.matrixWorld, 0)

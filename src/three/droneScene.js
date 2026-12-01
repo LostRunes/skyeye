@@ -1,6 +1,9 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
+import { loadWithRetry } from './resilient.js'
 
 // A quadcopter built entirely in code (no third-party model), after the feel
 // of drone.riotters.com: it hovers with a slow bob, the props spin under soft
@@ -200,7 +203,7 @@ export function buildDrone() {
  * Mount the scene into `container`. Returns { setProgress, setTheme, dispose }.
  * `progress` (0..1) is the scroll position through the section.
  */
-export function mountDrone(container, { dark = false, flight = false } = {}) {
+export function mountDrone(container, { dark = false, flight = false, modelUrl = null } = {}) {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75))
@@ -228,6 +231,47 @@ export function mountDrone(container, { dark = false, flight = false } = {}) {
   rig.add(tilt)
   const { drone, props, gimbalYaw, gimbalPitch } = buildDrone()
   tilt.add(drone)
+  let disposed = false
+
+  // Optional: swap the code-built drone for the quadcopter CAD model (the same
+  // aircraft the home page builds), sized to the same span. The code drone
+  // stays until the model arrives, and if it can't load.
+  if (modelUrl) {
+    const span = (() => {
+      const b = new THREE.Box3().setFromObject(drone)
+      const sz = b.getSize(new THREE.Vector3())
+      return Math.max(sz.x, sz.z)
+    })()
+    const loader = new GLTFLoader()
+    loader.setMeshoptDecoder(MeshoptDecoder)
+    loadWithRetry(
+      loader,
+      modelUrl,
+      (gltf) => {
+        if (disposed) return
+        const root = gltf.scene
+        const box = new THREE.Box3().setFromObject(root)
+        const size = box.getSize(new THREE.Vector3())
+        const model = new THREE.Group()
+        model.scale.setScalar(span / Math.max(size.x, size.z))
+        model.rotation.y = Math.PI / 2 // gimbal camera towards the viewer
+        root.position.sub(box.getCenter(new THREE.Vector3()))
+        model.add(root)
+        // Same light restyle as the build: white arms, as on the rest of the site
+        root.traverse((m) => {
+          if (!m.isMesh || !m.material?.color) return
+          const c = m.material.color
+          if (Math.abs(c.r - 0.31) < 0.06 && Math.abs(c.g - 0.4) < 0.06) c.set(0xe9ecef)
+        })
+        const propGroup = root.children.find((g) => g.name === 'props')
+        tilt.remove(drone)
+        tilt.add(model)
+        props.length = 0
+        propGroup?.children.forEach((obj, i) => props.push({ group: obj, dir: i % 2 ? -1 : 1 }))
+      },
+      () => {}
+    )
+  }
 
   const shadow = new THREE.Mesh(
     new THREE.PlaneGeometry(3, 3),
@@ -259,6 +303,8 @@ export function mountDrone(container, { dark = false, flight = false } = {}) {
   // Flight mode: the page steers the drone across the whole viewport.
   // pose.x / pose.y are in viewport units (-1..1 edge to edge), scale is size.
   const pose = { x: 0, y: 1.6, scale: 1, yaw: -0.4 }
+  const anchorV = new THREE.Vector3()
+  const edgeV = new THREE.Vector3()
   const fly = { x: 0, y: 1.6, scale: 1, yaw: -0.4, vx: 0, vy: 0 }
   if (flight) shadow.visible = false
   const state = { yaw: 0, pitch: 0, gYaw: 0, gPitch: 0, rigYaw: 0, rigX: 0, rigScale: 1 }
@@ -350,9 +396,35 @@ export function mountDrone(container, { dark = false, flight = false } = {}) {
     setProgress: (p) => {
       progress = p
     },
-    setPose: (p) => Object.assign(pose, p),
+    setPose: (p) => {
+      Object.assign(pose, p)
+      // Both the drone and its new spot are off-screen: jump there instead of
+      // flying across the page
+      if (flight && Math.abs(pose.y) > 1.4 && Math.abs(fly.y) > 1.4) {
+        fly.x = pose.x
+        fly.y = pose.y
+        fly.scale = pose.scale
+        fly.yaw = pose.yaw
+      }
+    },
+    // Where the drone is on screen (CSS px, relative to the container) and
+    // roughly how big: { x, y, r }
+    getAnchor: () => {
+      const { clientWidth: w, clientHeight: h } = container
+      rig.updateMatrixWorld()
+      anchorV.setFromMatrixPosition(rig.matrixWorld)
+      edgeV.copy(anchorV).add(new THREE.Vector3(1.4 * rig.scale.x, 0, 0))
+      anchorV.project(camera)
+      edgeV.project(camera)
+      return {
+        x: (anchorV.x * 0.5 + 0.5) * w,
+        y: (-anchorV.y * 0.5 + 0.5) * h,
+        r: Math.abs(edgeV.x - anchorV.x) * 0.5 * w,
+      }
+    },
     setTheme,
     dispose: () => {
+      disposed = true
       cancelAnimationFrame(raf)
       window.removeEventListener('pointermove', onMove)
       ro.disconnect()

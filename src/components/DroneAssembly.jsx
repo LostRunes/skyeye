@@ -153,7 +153,10 @@ export default function DroneAssembly({ more, variant }) {
         importScene(() => import('../three/assemblyScene.js'))
           .then(({ mountAssembly }) => {
             if (cancelled || !canvasRef.current) return
-            sceneRef.current = resilient(mountAssembly, canvasRef.current, { dark: document.documentElement.dataset.theme === 'dark' })
+            sceneRef.current = resilient(mountAssembly, canvasRef.current, {
+              dark: document.documentElement.dataset.theme === 'dark',
+              exit: services ? 'down' : 'up',
+            })
           })
           .catch(() => setFailed(true))
       },
