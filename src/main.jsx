@@ -7,6 +7,9 @@ import './merge.css'
 // courses.skyeyetechnology.in serves the standalone courses site from this
 // same build. Locally (or anywhere), add ?courses to the URL to preview it.
 const CoursesSite = lazy(() => import('./courses/CoursesSite.jsx'))
+// Stand-alone 3D drone demo, not linked anywhere: add ?drone-demo to the URL
+const DroneDemo = lazy(() => import('./demo/DroneDemo.jsx'))
+const isDemo = new URLSearchParams(window.location.search).has('drone-demo')
 const isCourses = window.location.hostname.startsWith('courses.') || new URLSearchParams(window.location.search).has('courses')
 
 // The KIIT MUN spin-the-wheel: #/spin (players, via the stall's QR code) and
@@ -26,6 +29,13 @@ function Root() {
     return () => window.removeEventListener('hashchange', on)
   }, [])
 
+  if (isDemo) {
+    return (
+      <Suspense fallback={null}>
+        <DroneDemo />
+      </Suspense>
+    )
+  }
   if (isCourses) {
     return (
       <Suspense fallback={null}>
