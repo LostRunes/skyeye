@@ -96,9 +96,6 @@ export default function HomeSkyAd() {
                 alt={t.alt}
                 trigger=".hsa-tile"
               />
-              <span className="hsa-tile-play" aria-hidden="true">
-                <span className="material-symbols-outlined">play_arrow</span>
-              </span>
             </figure>
           ))}
         </div>
