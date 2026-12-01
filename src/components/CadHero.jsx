@@ -77,11 +77,17 @@ export default function CadHero() {
       const y = title.offsetTop
       brand.style.left = `${x}px`
       brand.style.top = `${y}px`
+      // measure at the headline's size...
+      brand.style.fontSize = ''
       const bw = brand.offsetWidth
       const bh = brand.offsetHeight
       const heroW = hero.clientWidth
       const heroH = hero.clientHeight
       const s = Math.max(Math.min((heroW * 0.88) / bw, (heroH * 0.62) / bh, 4), 1)
+      // ...then lay it out at the big size and shrink it into the headline.
+      // Shrinking a big layout stays sharp; scaling a small one up blurs.
+      const px = parseFloat(getComputedStyle(title).fontSize) || 60
+      brand.style.fontSize = `${(px * s).toFixed(2)}px`
       // hero centre, in the content box's coordinates
       const cx = heroW / 2 - content.offsetLeft
       const cy = heroH / 2 - content.offsetTop
@@ -112,8 +118,9 @@ export default function CadHero() {
           lastTRef.current = t
           const k = (1 - t) ** 3 // ease-out: most of the move happens early
           const brand = brandRef.current
-          brand.style.transform =
-            k === 0 ? '' : `translate3d(${(intro.dx * k).toFixed(2)}px, ${(intro.dy * k).toFixed(2)}px, 0) scale(${(1 + (intro.s - 1) * k).toFixed(4)})`
+          // laid out big (scale 1 = centred size), shrinks to 1/s on the headline
+          const sc = 1 / intro.s + (1 - 1 / intro.s) * k
+          brand.style.transform = `translate3d(${(intro.dx * k).toFixed(2)}px, ${(intro.dy * k).toFixed(2)}px, 0) scale(${sc.toFixed(4)})`
           // the brand turns into the headline once it has arrived
           const out = ramp(t, 0.5, 0.68)
           brand.style.opacity = String(1 - out)
