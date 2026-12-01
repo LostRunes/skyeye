@@ -37,6 +37,7 @@ export default function Footer() {
             <div className="footer-links-group">
               <span className="footer-links-heading">SERVICES</span>
               <a className="footer-link" href="#/services/skyvertising">Skyvertising</a>
+              <a className="footer-link" href="#/services/swarm-drones">Swarm Drones</a>
               <a className="footer-link" href="#/services/drone-as-a-service">Drone as a Service</a>
             </div>
             <div className="footer-links-group">

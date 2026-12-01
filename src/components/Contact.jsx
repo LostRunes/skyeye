@@ -4,7 +4,7 @@ import { takePendingService } from '../router'
 import { REACH_PATTERN, REACH_TITLE, SOURCE, reachFields, useLeadForm } from '../lib/zohoLead'
 import { LeadError, LeadSent } from './LeadStatus'
 
-const SERVICES = ['Skyvertising', 'Drone as a Service', 'Something else']
+const SERVICES = ['Skyvertising', 'Swarm Drones', 'Drone as a Service', 'Something else']
 
 // Service requests go to Zoho CRM as Leads (Lead Source "Website - Service").
 // WhatsApp stays as a second way to send the same enquiry.
@@ -100,7 +100,11 @@ export default function Contact() {
                 />
               ) : (
               <div className="contact-form-body">
-                <span className="contact-form-title">SEND AN ENQUIRY</span>
+                <div className="form-panel-head">
+                  <span className="contact-form-title">SEND AN ENQUIRY</span>
+                  <h3 className="form-panel-title">Request a service</h3>
+                  <p className="form-panel-note">Tell us what you need. The Sky Eye team will call or email you within a day.</p>
+                </div>
                 <div className="te-row">
                   <label className="field">
                     <span>First name</span>

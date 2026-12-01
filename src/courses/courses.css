@@ -1887,3 +1887,54 @@
   list-style: none;
   padding: 0;
 }
+
+/* ============================================
+   VISIBILITY PASS — the enrolment form reads as its own panel
+   ============================================ */
+.cs-form {
+  background: #221e1b;
+  border: 1px solid rgba(244, 236, 228, 0.18);
+  border-top: 4px solid var(--hot);
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.85);
+}
+
+.cs-form-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: calc(-1 * clamp(1.25rem, 3vw, 2rem)) calc(-1 * clamp(1.25rem, 3vw, 2rem)) 0.25rem;
+  padding: 1.1rem clamp(1.25rem, 3vw, 2rem);
+  background: rgba(224, 138, 92, 0.1);
+  border-bottom: 1px solid rgba(244, 236, 228, 0.12);
+}
+
+.cs-form-title {
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.cs-form-note {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.cs-form .cs-field span {
+  color: rgba(244, 236, 228, 0.85);
+}
+
+.cs-form .cs-field input,
+.cs-form .cs-field select,
+.cs-form .cs-field textarea {
+  background: #141211;
+  border-color: rgba(244, 236, 228, 0.32);
+}
+
+.cs-form .cs-field input:hover,
+.cs-form .cs-field select:hover,
+.cs-form .cs-field textarea:hover {
+  border-color: rgba(244, 236, 228, 0.5);
+}

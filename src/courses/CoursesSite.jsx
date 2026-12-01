@@ -535,6 +535,15 @@ function Enrol({ course, setCourse }) {
           />
         ) : (
         <form className="cs-form" ref={formRef} onSubmit={submit} data-cs-reveal>
+          <div className="cs-form-head cs-field--full">
+            <span className="cs-kicker">ENROLMENT FORM</span>
+            <h3 className="cs-form-title">Book your seat</h3>
+            <p className="cs-form-note">
+              {ENROL.online
+                ? 'Fill in your details, then pay securely online to reserve your seat.'
+                : 'Fill in your details below. The team will call you within a day to confirm the batch.'}
+            </p>
+          </div>
           <label className="cs-field cs-field--full">
             <span>Course</span>
             <select value={picked.id} onChange={(e) => setCourse(e.target.value)}>

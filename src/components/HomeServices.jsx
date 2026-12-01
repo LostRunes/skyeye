@@ -1,4 +1,4 @@
-import { brochureCrop, CLIPS, photo } from '../cdn'
+import { brochureCrop, CLIPS, ik, photo } from '../cdn'
 import HoverVideo from './HoverVideo'
 
 // Home-page summary of the two services (training has its own section). Each block gives the gist and
@@ -18,6 +18,17 @@ const BLOCKS = [
   },
   {
     num: '02',
+    kicker: 'SWARM DRONES',
+    title: 'Hundreds of drones. One show.',
+    text: 'Lit drones flown together in formation — light shows, shapes and brand logos drawn across the night sky for events and launches.',
+    chips: ['Drone light shows', 'Logos in the sky', 'Formations', 'Events & launches'],
+    img: ik('services/swarm-drones.jpg', 'w-1100,h-760,fo-auto,q-78'),
+    alt: 'A swarm of lit drones flying in formation against the night sky',
+    page: '#/services/swarm-drones',
+    service: 'Swarm Drones',
+  },
+  {
+    num: '03',
     kicker: 'DRONE AS A SERVICE',
     title: 'All the drone. None of the hassle.',
     text: 'The outcome without owning a drone. We bring the aircraft, the crew, the planning and the permissions — and hand over the finished work.',
@@ -37,7 +48,7 @@ export default function HomeServices() {
         <div className="home-services-head">
           <div>
             <span className="section-label">02 / OUR SERVICES</span>
-            <h2 className="section-h2">TWO WAYS WE FLY FOR YOU.</h2>
+            <h2 className="section-h2">THREE WAYS WE FLY FOR YOU.</h2>
           </div>
           <p className="section-desc">
             On your brand and on your site. Each service has its own page with the full details.

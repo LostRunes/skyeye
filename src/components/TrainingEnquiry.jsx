@@ -113,7 +113,11 @@ export default function TrainingEnquiry() {
               />
             ) : (
             <div className="contact-form-body">
-              <span className="contact-form-title">TRAINING ENQUIRY</span>
+              <div className="form-panel-head">
+                <span className="contact-form-title">TRAINING ENQUIRY</span>
+                <h3 className="form-panel-title">Enquire about a course</h3>
+                <p className="form-panel-note">Tell us the course, group and dates. The team will get back to you with a plan within a day.</p>
+              </div>
               <div className="te-row">
                 <label className="field">
                   <span>First name *</span>

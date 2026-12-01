@@ -9,6 +9,7 @@ export const PAGES = [
   '/about',
   '/services',
   '/services/skyvertising',
+  '/services/swarm-drones',
   '/training',
   '/services/drone-as-a-service',
   '/events',

@@ -159,7 +159,8 @@ export default function DroneService() {
                     </a>
                     {o.link && (
                       <a className="daas-card-more" href={o.link}>
-                        Learn more →
+                        View details
+                        <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                       </a>
                     )}
                   </div>

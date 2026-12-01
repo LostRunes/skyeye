@@ -65,15 +65,17 @@ const PANELS = [
     href: '#/services',
     label: 'Our Services',
     kicker: 'Our Services',
-    desc: 'Two ways we put drones to work — on your brand and on your site.',
+    desc: 'Sky advertising, swarm drone shows and drones on the job.',
     listLabel: 'Services',
     links: [
       { href: '#/services/skyvertising', label: 'Skyvertising' },
+      { href: '#/services/swarm-drones', label: 'Swarm Drones' },
       { href: '#/services/drone-as-a-service', label: 'Drone as a Service' },
     ],
     cardsLabel: 'Services',
     cards: [
       { href: '#/services/skyvertising', label: 'Skyvertising', img: brochureCrop('sky-is-live', 'w-560,h-350,fo-auto') },
+      { href: '#/services/swarm-drones', label: 'Swarm Drones', img: ik('services/swarm-drones.jpg', 'w-560,h-350,fo-auto') },
       { href: '#/services/drone-as-a-service', label: 'Drone as a Service', img: photo('agri', 141, 'w-560,h-350,fo-auto') },
     ],
   },
@@ -101,16 +103,16 @@ const PANELS = [
     href: '#/events',
     label: 'Events',
     kicker: 'Events',
-    desc: 'Campus events and fests Sky Eye is part of — and the stall games you can sign up for.',
+    desc: 'Campus events and fests Sky Eye has been part of — sponsorships, stalls and sky advertising.',
     listLabel: 'Events',
     links: [
       ...EVENTS.map((e) => ({
         href: '#/events',
         label: `${e.short || e.title} · ${e.days[0]}–${e.days[e.days.length - 1]} ${e.month.split(' ')[0]}`,
       })),
-      { href: '#/events?to=stall-register', label: 'Stall games sign-up' },
+      { href: '#/events?to=ev-kiit-mun', label: 'KIIT MUN · Sky advertising' },
     ],
-    cardsLabel: 'Upcoming',
+    cardsLabel: 'Events',
     cards: [{ href: '#/events', label: 'All events', img: photo('edu', 344, 'w-560,h-350,fo-auto') }],
   },
   {

@@ -99,20 +99,23 @@ export default function CadHero() {
       <div className="container cad-hero-content" ref={contentRef}>
         <div className="vh-eyebrow">
           <span className="vh-eyebrow-dot" />
-          <span>DRONES · ROBOTICS · INTELLIGENT SYSTEMS</span>
+          <span>NOW BOOKING · SKY ADVERTISING FOR YOUR EVENT</span>
         </div>
         <h1 className="cad-hero-title">
-          ENGINEERED
+          YOUR BRAND,
           <br />
-          WITHOUT COMPROMISE.
+          LIVE IN THE SKY.
         </h1>
         <p className="cad-hero-desc">
-          Drones, robotics and AI for survey, security, public safety and training — from
-          Bhubaneswar, Odisha.
+          Sky advertising with drone-flown LED and banner displays, swarm drone shows, drone services
+          and training — from Bhubaneswar, Odisha.
         </p>
         <div className="vh-ctas">
-          <a className="btn-request" href="#/services">Explore services</a>
-          <a className="btn-outline" href="#/contact">[ Talk to us ]</a>
+          <a className="btn-request" href="#/contact" data-service="Skyvertising">
+            Book sky advertising
+            <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a className="btn-outline" href="#/?to=home-skyad">[ See it in the sky ]</a>
         </div>
       </div>
 

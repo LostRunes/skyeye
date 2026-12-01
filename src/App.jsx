@@ -14,12 +14,14 @@ import RnD from './components/RnD'
 import Recognition from './components/Recognition'
 import ServicesIntro from './components/ServicesIntro'
 import HomeServices from './components/HomeServices'
+import HomeSkyAd from './components/HomeSkyAd'
 import HomeTraining from './components/HomeTraining'
 import Skyvertising from './components/Skyvertising'
 import SkyBanner3D from './components/SkyBanner3D'
 import Courses from './components/Courses'
 import TrainingEnquiry from './components/TrainingEnquiry'
 import DroneService from './components/DroneService'
+import SwarmDrones from './components/SwarmDrones'
 import VideoStrip from './components/VideoStrip'
 import { SKYLINE } from './data/footage'
 import Gallery from './components/Gallery'
@@ -40,6 +42,7 @@ const PAGES = {
       <>
         <FlyingDrone />
         <HomeHero />
+        <HomeSkyAd />
         <Hero />
         <div id="home-about" className="anchor-block">
           <DroneAssembly more="#/about" />
@@ -116,6 +119,20 @@ const PAGES = {
           service="Drone as a Service"
           title="Need a drone on the job?"
           text="Tell us what needs doing, where and when. We bring the aircraft, the crew and the permissions."
+        />
+      </>
+    ),
+  },
+  '/services/swarm-drones': {
+    title: 'Swarm Drones — Sky Eye Technology',
+    render: () => (
+      <>
+        <SwarmDrones />
+        <RequestBand
+          service="Swarm Drones"
+          title="Light up the sky with a swarm."
+          text="Tell us about your event — the date, the venue and what you'd like drawn in the sky — and we'll design the show."
+          label="Book a swarm show"
         />
       </>
     ),
