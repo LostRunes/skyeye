@@ -1,88 +1,159 @@
 import { useEffect, useRef } from 'react'
+import { CDN } from '../cdn'
+import { useImageSequence } from '../hooks/useImageSequence'
 import './droneDemo.css'
 
-// Stand-alone demo (?drone-demo): a 3D drone that lives above the whole page.
-// In the pinned hero it hovers over "SKY EYE" and, as you scroll, tilts down
-// to look at a glowing city map while a route lights up. Then it flies out
-// and moves between the empty "slots" each section leaves for it, sizing
-// itself to the space. Its camera follows the cursor.
+// Stand-alone demo (?drone-demo), built from the real drone footage so it
+// looks exactly like the video:
+// - Hero: "SKY EYE" with the drone over it. Scrolling scrubs the clip: the
+//   drone hovers, then the city map and route light up beneath it.
+// - Then the drone (a still from the same footage) flies out of the hero and
+//   moves into the space each section leaves for it, sized to that space,
+//   banking as it travels and turning towards the cursor.
+// The page background matches the footage's dark studio backdrop, whose
+// feathered edges melt into it.
 
+const FLIGHT = { key: 'flight', folder: `${CDN}/frames`, count: 57 }
+const HOVER = `${CDN}/frames/frame_0001.webp`
 const clamp01 = (v) => Math.min(Math.max(v, 0), 1)
 const smooth = (t) => t * t * (3 - 2 * t)
+const damp = (c, t, l, dt) => c + (t - c) * (1 - Math.exp(-l * dt))
 
 export default function DroneDemo() {
-  const layerRef = useRef(null)
   const heroRef = useRef(null)
+  const canvasRef = useRef(null)
+  const slotRef = useRef(null)
+  const spriteRef = useRef(null)
+  const { images } = useImageSequence([FLIGHT], true)
 
   useEffect(() => {
     document.title = 'Sky Eye — drone demo'
-    let scene = null
-    let raf = 0
-    let cancelled = false
-    import('../three/demoDrone.js').then(({ mountDemoDrone }) => {
-      if (cancelled || !layerRef.current) return
-      scene = mountDemoDrone(layerRef.current)
-      const update = () => {
-        raf = requestAnimationFrame(update)
-        const vh = window.innerHeight
-        const mid = vh / 2
-        // Hero progress (the hero is pinned for a while)
-        const hero = heroRef.current.getBoundingClientRect()
-        const hp = clamp01(-hero.top / Math.max(hero.height - vh, 1))
-        const look = smooth(clamp01(hp / 0.5))
-        const mapOn = look * (1 - smooth(clamp01((hp - 0.72) / 0.26)))
-        // Slots: fly between the two whose centres bracket the screen's centre
-        const slots = [...document.querySelectorAll('[data-drone-slot]')].map((el) => {
-          const r = el.getBoundingClientRect()
-          const fill = Number(el.dataset.droneSlot) || 0.9
-          return { x: r.left + r.width / 2, y: r.top + r.height / 2, size: Math.min(r.width, r.height) * fill }
-        })
-        let a = slots[0]
-        let b = slots[0]
-        let k = 0
-        for (let i = 0; i < slots.length - 1; i++) {
-          if (slots[i].y <= mid && slots[i + 1].y >= mid) {
-            a = slots[i]
-            b = slots[i + 1]
-            k = (mid - a.y) / Math.max(b.y - a.y, 1)
-            break
-          }
-          if (i === slots.length - 2 && slots[i + 1].y < mid) a = b = slots[i + 1]
-        }
-        // Hold position in each slot for a while, travel between them quickly
-        const kk = smooth(clamp01((k - 0.3) / 0.4))
-        const lerp = (p, q) => p + (q - p) * kk
-        // While travelling, keep the drone on screen
-        const y = Math.min(Math.max(lerp(a.y, b.y), vh * 0.18), vh * 0.82)
-        scene.set({ x: lerp(a.x, b.x), y, size: lerp(a.size, b.size), look, mapOn })
-      }
-      update()
-    })
-    return () => {
-      cancelled = true
-      cancelAnimationFrame(raf)
-      scene?.dispose()
-    }
   }, [])
+
+  useEffect(() => {
+    let raf = 0
+    let last = performance.now()
+    const cur = { x: innerWidth / 2, y: innerHeight / 2, w: 600, vx: 0 }
+    const pointer = { x: innerWidth / 2, y: innerHeight / 2 }
+    const onMove = (e) => {
+      pointer.x = e.clientX
+      pointer.y = e.clientY
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    const nearest = (arr, i) => {
+      for (let d = 0; d < arr.length; d++) {
+        if (arr[i - d]) return arr[i - d]
+        if (arr[i + d]) return arr[i + d]
+      }
+      return null
+    }
+
+    const tick = (now) => {
+      raf = requestAnimationFrame(tick)
+      const dt = Math.min((now - last) / 1000, 0.05)
+      last = now
+      const vw = innerWidth
+      const vh = innerHeight
+      const hero = heroRef.current.getBoundingClientRect()
+      const hp = clamp01(-hero.top / Math.max(hero.height - vh, 1))
+
+      // 1. Hero: scrub the footage into the hero slot
+      const canvas = canvasRef.current
+      const slot = slotRef.current.getBoundingClientRect()
+      const handoff = smooth(clamp01((hp - 0.82) / 0.16)) // footage → flying drone
+      if (canvas) {
+        const dpr = Math.min(devicePixelRatio || 1, 2)
+        const W = Math.round(vw * dpr)
+        const H = Math.round(vh * dpr)
+        if (canvas.width !== W || canvas.height !== H) {
+          canvas.width = W
+          canvas.height = H
+        }
+        const ctx = canvas.getContext('2d')
+        ctx.clearRect(0, 0, W, H)
+        const img = nearest(images.flight, Math.round(clamp01(hp / 0.78) * (FLIGHT.count - 1)))
+        if (img && handoff < 1) {
+          const s = Math.min(slot.width / img.naturalWidth, slot.height / img.naturalHeight) * dpr
+          const dw = img.naturalWidth * s
+          const dh = img.naturalHeight * s
+          ctx.globalAlpha = 1 - handoff
+          ctx.drawImage(img, (slot.left + slot.width / 2) * dpr - dw / 2, (slot.top + slot.height / 2) * dpr - dh / 2, dw, dh)
+          ctx.globalAlpha = 1
+        }
+      }
+
+      // 2. Flying drone: travel between the slots around the screen's centre
+      const slots = [...document.querySelectorAll('[data-drone-slot]')].map((el) => {
+        const r = el.getBoundingClientRect()
+        const fill = Number(el.dataset.droneSlot) || 0.95
+        return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: Math.min(r.width, (r.height * 16) / 9) * fill }
+      })
+      const mid = vh / 2
+      let a = slots[0]
+      let b = slots[0]
+      let k = 0
+      for (let i = 0; i < slots.length - 1; i++) {
+        if (slots[i].y <= mid && slots[i + 1].y >= mid) {
+          a = slots[i]
+          b = slots[i + 1]
+          k = (mid - a.y) / Math.max(b.y - a.y, 1)
+          break
+        }
+        if (i === slots.length - 2 && slots[i + 1].y < mid) a = b = slots[i + 1]
+      }
+      const kk = smooth(clamp01((k - 0.3) / 0.4))
+      const lerp = (p, q) => p + (q - p) * kk
+      const tx = lerp(a.x, b.x)
+      const ty = Math.min(Math.max(lerp(a.y, b.y), vh * 0.2), vh * 0.8)
+      const tw = lerp(a.w, b.w)
+      const px = cur.x
+      cur.x = damp(cur.x, tx, 4.5, dt)
+      cur.y = damp(cur.y, ty, 4.5, dt)
+      cur.w = damp(cur.w, tw, 4, dt)
+      cur.vx = damp(cur.vx, (cur.x - px) / Math.max(dt, 1e-3), 6, dt)
+
+      const sprite = spriteRef.current
+      if (sprite) {
+        const t = now / 1000
+        const h = (cur.w * 9) / 16
+        const side = (cur.x - vw / 2) / (vw / 2)
+        // turn towards the cursor (and the content), bank into the move
+        const ax = Math.max(-1, Math.min(1, (pointer.x - cur.x) / (vw * 0.4)))
+        const ay = Math.max(-1, Math.min(1, (pointer.y - cur.y) / (vh * 0.4)))
+        const yaw = ax * 22 - side * 10 + Math.sin(t * 0.5) * 4
+        const pitch = -ay * 12
+        const roll = Math.max(-18, Math.min(18, -cur.vx / 60))
+        const bob = Math.sin(t * 1.7) * h * 0.025
+        sprite.style.width = `${cur.w}px`
+        sprite.style.transform = `translate3d(${cur.x - cur.w / 2}px, ${cur.y - h / 2 + bob}px, 0) perspective(900px) rotateY(${yaw}deg) rotateX(${pitch}deg) rotateZ(${roll}deg)`
+        sprite.style.opacity = String(handoff)
+      }
+    }
+    raf = requestAnimationFrame(tick)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('pointermove', onMove)
+    }
+  }, [images])
 
   return (
     <div className="dd">
-      <div className="dd-layer" ref={layerRef} aria-hidden="true" />
+      <canvas className="dd-footage" ref={canvasRef} aria-hidden="true" />
+      <img className="dd-sprite" ref={spriteRef} src={HOVER} alt="" aria-hidden="true" />
 
       <header className="dd-nav">
         <a href="/" className="dd-brand">
           SKY EYE <span>TECHNOLOGY</span>
         </a>
-        <span className="dd-tag">Demo · 3D drone</span>
+        <span className="dd-tag">Demo · drone</span>
       </header>
 
-      {/* Pinned hero */}
       <section className="dd-hero" ref={heroRef}>
         <div className="dd-hero-stage">
           <h1 className="dd-word" aria-label="Sky Eye">
             SKY&nbsp;EYE
           </h1>
-          <div className="dd-hero-slot" data-drone-slot="0.95" />
+          <div className="dd-hero-slot" ref={slotRef} data-drone-slot="0.55" />
           <p className="dd-hero-sub">Drones that work for you · scroll</p>
         </div>
       </section>
@@ -94,13 +165,13 @@ export default function DroneDemo() {
             <h2>Your brand, live in the sky.</h2>
             <p>LED and banner displays flown by our drones above events, launches and campaigns — planned, permitted and flown by our own crew.</p>
           </div>
-          <div className="dd-slot" data-drone-slot="0.85" />
+          <div className="dd-slot" data-drone-slot="1" />
         </div>
       </section>
 
       <section className="dd-sec">
         <div className="dd-wrap dd-split dd-split--flip">
-          <div className="dd-slot" data-drone-slot="0.85" />
+          <div className="dd-slot" data-drone-slot="1" />
           <div className="dd-copy">
             <span className="dd-kicker">02 · SWARM DRONES</span>
             <h2>One show. Hundreds of drones.</h2>
@@ -116,7 +187,7 @@ export default function DroneDemo() {
               <span className="dd-kicker">03 · DRONE AS A SERVICE</span>
               <h2>All the drone. None of the hassle.</h2>
             </div>
-            <div className="dd-slot dd-slot--small" data-drone-slot="0.95" />
+            <div className="dd-slot dd-slot--small" data-drone-slot="1" />
           </div>
           <div className="dd-cards">
             {['Crop spraying', 'Mapping & survey', 'Inspection', 'Aerial filming'].map((c) => (
@@ -131,7 +202,7 @@ export default function DroneDemo() {
 
       <section className="dd-sec">
         <div className="dd-wrap dd-split dd-split--flip">
-          <div className="dd-slot" data-drone-slot="0.7" />
+          <div className="dd-slot" data-drone-slot="0.8" />
           <div className="dd-copy">
             <span className="dd-kicker">04 · TRAINING</span>
             <h2>Learn to build it. Then fly it.</h2>
@@ -142,7 +213,7 @@ export default function DroneDemo() {
 
       <section className="dd-sec dd-end">
         <div className="dd-wrap dd-center">
-          <div className="dd-slot dd-slot--end" data-drone-slot="0.9" />
+          <div className="dd-slot dd-slot--end" data-drone-slot="1" />
           <h2>Let’s fly something.</h2>
           <a className="dd-btn" href="/#/contact">
             Talk to Sky Eye →
