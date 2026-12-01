@@ -337,3 +337,71 @@
 .cad-hero-track .cad-hero-canvas {
   cursor: default;
 }
+
+/* Hero intro (CadHero.jsx): the copy is laid out in its left column and
+   scroll-driven transforms (origin top-left) start it big and centred. */
+.cad-hero-content > .vh-eyebrow,
+.cad-hero-content > .cad-hero-title,
+.cad-hero-content > .cad-hero-desc,
+.cad-hero-content > .vh-ctas {
+  width: fit-content;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* Phones: no slide — copy stays centred and stacked, a little larger */
+@media (max-width: 760px) {
+  .cad-hero-content {
+    text-align: center;
+  }
+  .cad-hero-content > .vh-eyebrow,
+  .cad-hero-content > .cad-hero-title,
+  .cad-hero-content > .cad-hero-desc,
+  .cad-hero-content > .vh-ctas {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100%;
+    will-change: auto;
+  }
+  .cad-hero-content > .vh-eyebrow,
+  .cad-hero-content > .vh-ctas {
+    justify-content: center;
+  }
+  .cad-hero-content > .cad-hero-title {
+    font-size: clamp(36px, 11vw, 54px);
+  }
+  .cad-hero-content > .cad-hero-desc {
+    max-width: 30rem;
+  }
+}
+
+/* Seam between the pinned hero and the sky-advertising section: no hard
+   line, the hero's background feathers into .hsa so they read as one space. */
+.cad-hero-track > .cad-hero {
+  border-bottom: 0;
+}
+.hsa {
+  isolation: isolate;
+}
+.home-hero:has(.cad-hero-track) + .hsa::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: clamp(120px, 18vw, 200px);
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--color-surface) 0%,
+    color-mix(in srgb, var(--color-surface) 82%, transparent) 18%,
+    color-mix(in srgb, var(--color-surface) 50%, transparent) 45%,
+    color-mix(in srgb, var(--color-surface) 18%, transparent) 72%,
+    transparent 100%
+  );
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent);
+}
