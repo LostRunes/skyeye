@@ -82,7 +82,7 @@ export default function HomeSkyAd() {
         <div className="hsa-photos">
           {photos.map((p) => (
             <figure key={p.src}>
-              <img src={p.src} alt={p.alt} loading="lazy" />
+              <img src={p.tall || p.src} alt={p.alt} loading="lazy" />
             </figure>
           ))}
         </div>
