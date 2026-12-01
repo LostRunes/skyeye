@@ -68,7 +68,7 @@ export default function Contact() {
             <div className="contact-cards">
               {CONTACTS.people.map((p) => (
                 <a key={p.tel} className="contact-card" href={`tel:${p.tel}`}>
-                  <span className="contact-card-label">CALL</span>
+                  <span className="contact-card-label">CALL{p.role ? ` · ${p.role.toUpperCase()}` : ''}</span>
                   <span className="contact-card-name">{p.name}</span>
                   <span className="contact-card-value">{p.phone}</span>
                 </a>

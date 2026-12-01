@@ -75,8 +75,8 @@ export const CONTACTS = {
   address: 'Qtr No. SE 3/7, Satyanagar, Bhubaneswar, Odisha',
   email: 'skyeyetechnology111@gmail.com',
   people: [
-    { name: 'Jagannath Tripathy', phone: '+91 84550 41474', tel: '+918455041474' },
-    { name: 'Shreyas Mishra', phone: '+91 94374 71920', tel: '+919437471920' },
+    { name: 'Jagannath Tripathy', role: 'Founder', phone: '+91 84550 41474', tel: '+918455041474' },
+    { name: 'Shreyas Mishra', role: 'Marketing & communications', phone: '+91 94374 71920', tel: '+919437471920' },
   ],
   whatsapp: 'https://api.whatsapp.com/send?phone=918455041474',
   social: [

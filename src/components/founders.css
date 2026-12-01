@@ -70,3 +70,25 @@
   text-transform: uppercase;
   color: var(--color-secondary);
 }
+
+.founders-names strong {
+  flex: 1;
+}
+.founders-names a {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--color-on-surface-variant);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.founders-names a:hover {
+  color: var(--color-primary);
+}
+@media (max-width: 520px) {
+  .founders-names li {
+    flex-wrap: wrap;
+  }
+  .founders-names a {
+    flex-basis: 100%;
+  }
+}
