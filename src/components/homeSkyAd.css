@@ -314,3 +314,41 @@
 .feed-carousel .hud-overlay {
   z-index: 2;
 }
+
+/* Seam between the home hero and the sky-advertising section: no hard line.
+   The hero's grid fades out at the bottom and a soft blurred band feathers
+   the hero's background into .hsa, so the two read as one space. */
+.home-hero .cad-hero {
+  border-bottom: 0;
+}
+@media (min-width: 761px) {
+  .home-hero .cad-hero-grid {
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 60%, transparent 100%);
+  }
+}
+.hsa {
+  isolation: isolate;
+}
+.home-hero + .hsa::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: clamp(120px, 14vw, 190px);
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--color-surface) 0%,
+    color-mix(in srgb, var(--color-surface) 85%, transparent) 20%,
+    color-mix(in srgb, var(--color-surface) 55%, transparent) 45%,
+    color-mix(in srgb, var(--color-surface) 20%, transparent) 72%,
+    transparent 100%
+  );
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent);
+}
