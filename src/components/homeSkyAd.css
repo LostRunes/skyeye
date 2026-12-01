@@ -405,3 +405,20 @@
   -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
   mask-image: linear-gradient(to bottom, #000 30%, transparent);
 }
+
+/* Hero intro brand: sits on the headline, scaled up into the centre at the
+   top of the page and morphs into the headline as you scroll (CadHero.jsx) */
+.cad-hero-content > .cad-hero-brand {
+  position: absolute;
+  margin: 0;
+  max-width: none;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .cad-hero-content > .cad-hero-brand {
+    text-align: left;
+  }
+}

@@ -6,81 +6,66 @@ import FrameDrone from './FrameDrone'
 // part, then unfolds into flight (FrameDrone.jsx). Near the end the copy
 // fades and the page carries on.
 //
-// Intro: at the top of the page (p = 0) the copy is shown big and centred.
-// The copy is laid out in its final left-column position; each piece gets a
-// translate + scale (origin top-left) so it appears centred, and that offset
-// eases to zero over p 0 → INTRO_END while the drone fades in on the right.
-// Phones and reduced motion skip the intro.
-const INTRO_END = 0.15
+// Intro: at the top of the page (p = 0) only the brand shows, big and
+// centred: "SKY EYE / TECHNOLOGY". Scrolling slides and shrinks it into the
+// headline's spot in the left column, where it cross-fades into the
+// informative copy (eyebrow, headline, description, buttons) while the drone
+// fades in on the right. The brand is laid out exactly on top of the headline;
+// a translate + scale (origin top-left) puts it in the centre at p = 0 and
+// eases to zero over p 0 -> INTRO_END. Reduced motion skips the intro.
+const INTRO_END = 0.18
+const clamp01 = (v) => Math.min(Math.max(v, 0), 1)
+const ramp = (t, a, b) => clamp01((t - a) / (b - a))
 
 export default function CadHero() {
   const trackRef = useRef(null)
   const heroRef = useRef(null)
   const contentRef = useRef(null)
   const footRef = useRef(null)
+  const brandRef = useRef(null)
   const eyebrowRef = useRef(null)
   const titleRef = useRef(null)
   const descRef = useRef(null)
   const ctasRef = useRef(null)
   const progressRef = useRef(0)
 
-  // Measured intro offsets: [{ el, dx, dy, s }] or null when disabled
+  // Measured brand offset { dx, dy, s } or null when the intro is disabled
   const introRef = useRef(null)
-  const lastEaseRef = useRef(-1)
+  const lastTRef = useRef(-1)
 
   useLayoutEffect(() => {
     let frame = 0
-    const mqMobile = window.matchMedia('(max-width: 760px)')
     const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const parts = () => [eyebrowRef.current, titleRef.current, descRef.current, ctasRef.current]
+    const others = () => [eyebrowRef.current, descRef.current, ctasRef.current]
 
     const measure = () => {
       const hero = heroRef.current
       const content = contentRef.current
-      const els = parts()
-      if (!hero || !content || els.some((e) => !e)) return
-      lastEaseRef.current = -1
-      if (mqMobile.matches || mqReduce.matches) {
+      const brand = brandRef.current
+      const title = titleRef.current
+      if (!hero || !content || !brand || !title) return
+      lastTRef.current = -1
+      if (mqReduce.matches) {
         introRef.current = null
-        els.forEach((e) => (e.style.transform = ''))
+        brand.style.display = 'none'
+          ;[title, ...others()].forEach((e) => e && ((e.style.opacity = ''), (e.style.transform = '')))
         return
       }
-      // offset* ignore transforms, so no need to clear them first
+      brand.style.display = ''
+      // the brand sits exactly on the headline (offsets ignore transforms)
+      const x = title.offsetLeft
+      const y = title.offsetTop
+      brand.style.left = `${x}px`
+      brand.style.top = `${y}px`
+      const bw = brand.offsetWidth
+      const bh = brand.offsetHeight
       const heroW = hero.clientWidth
       const heroH = hero.clientHeight
-      const cx = content.offsetLeft
-      const cy = content.offsetTop
-      const box = els.map((e) => ({
-        el: e,
-        x: cx + e.offsetLeft,
-        y: cy + e.offsetTop,
-        w: e.offsetWidth,
-        h: e.offsetHeight,
-      }))
-      const [eb, ti, de, ct] = box
-      const vw = window.innerWidth
-      const curPx = parseFloat(getComputedStyle(ti.el).fontSize) || 60
-      const targetPx = Math.min(Math.max(vw * 0.09, 56), 150)
-      const gap1 = Math.max(ti.y - (eb.y + eb.h), 0) * 1.6
-      const gap2 = Math.max(de.y - (ti.y + ti.h), 0) * 1.6
-      const gap3 = Math.max(ct.y - (de.y + de.h), 0) * 1.2
-      const sD = 1.1
-      const sC = 1.06
-      const rest = eb.h + gap1 + gap2 + de.h * sD + gap3 + ct.h * sC
-      let sT = Math.min(targetPx / curPx, (heroW * 0.9) / ti.w, (heroH * 0.86 - rest) / ti.h)
-      sT = Math.max(sT, 1)
-      const scales = [1, sT, sD, sC]
-      const gaps = [0, gap1, gap2, gap3]
-      const total = rest + ti.h * sT
-      let top = Math.max((heroH - total) / 2 - heroH * 0.02, 0)
-      introRef.current = box.map((b, i) => {
-        const s = scales[i]
-        top += gaps[i]
-        const tx = heroW / 2 - (b.w * s) / 2
-        const out = { el: b.el, dx: tx - b.x, dy: top - b.y, s }
-        top += b.h * s
-        return out
-      })
+      const s = Math.max(Math.min((heroW * 0.88) / bw, (heroH * 0.62) / bh, 4), 1)
+      // hero centre, in the content box's coordinates
+      const cx = heroW / 2 - content.offsetLeft
+      const cy = heroH / 2 - content.offsetTop
+      introRef.current = { dx: cx - (bw * s) / 2 - x, dy: cy - (bh * s) / 2 - y, s }
     }
 
     const update = () => {
@@ -99,21 +84,26 @@ export default function CadHero() {
       }
       if (footRef.current) footRef.current.style.opacity = String(Math.max(1 - p * 4, 0))
 
-      // Intro: big centred copy → left column
+      // Intro: big centred brand -> left column -> informative copy
       const intro = introRef.current
       if (intro) {
-        // ease-out: most of the move happens early, so the copy clears the
-        // right side as the drone fades in (p 0 → 0.08)
         const t = Math.min(p / INTRO_END, 1)
-        const e = (1 - t) ** 3
-        if (Math.abs(e - lastEaseRef.current) > 1e-4) {
-          lastEaseRef.current = e
-          for (const it of intro) {
-            it.el.style.transform =
-              e === 0
-                ? ''
-                : `translate3d(${(it.dx * e).toFixed(2)}px, ${(it.dy * e).toFixed(2)}px, 0) scale(${(1 + (it.s - 1) * e).toFixed(4)})`
-          }
+        if (Math.abs(t - lastTRef.current) > 1e-4) {
+          lastTRef.current = t
+          const k = (1 - t) ** 3 // ease-out: most of the move happens early
+          const brand = brandRef.current
+          brand.style.transform =
+            k === 0 ? '' : `translate3d(${(intro.dx * k).toFixed(2)}px, ${(intro.dy * k).toFixed(2)}px, 0) scale(${(1 + (intro.s - 1) * k).toFixed(4)})`
+          // the brand turns into the headline once it has arrived
+          const out = ramp(t, 0.5, 0.68)
+          brand.style.opacity = String(1 - out)
+          brand.style.visibility = out >= 1 ? 'hidden' : ''
+          titleRef.current.style.opacity = String(ramp(t, 0.64, 0.86))
+          others().forEach((e, i) => {
+            const v = ramp(t, 0.62 + i * 0.07, 0.9 + i * 0.03)
+            e.style.opacity = String(v)
+            e.style.transform = v >= 1 ? '' : `translate3d(${((1 - v) * 36).toFixed(1)}px, 0, 0)`
+          })
         }
       }
     }
@@ -155,6 +145,11 @@ export default function CadHero() {
         </div>
 
         <div className="container cad-hero-content" ref={contentRef}>
+          <p className="cad-hero-title cad-hero-brand" ref={brandRef} aria-hidden="true">
+            SKY EYE
+            <br />
+            TECHNOLOGY
+          </p>
           <div className="vh-eyebrow" ref={eyebrowRef}>
             <span className="vh-eyebrow-dot" />
             <span>DRONES · SKY ADVERTISING · TRAINING · R&amp;D</span>
@@ -166,8 +161,7 @@ export default function CadHero() {
           </h1>
           <p className="cad-hero-desc" ref={descRef}>
             Sky advertising and swarm shows, drone services on the ground, hands-on training for
-            schools, colleges and the forces, and drones we design and build ourselves — from
-            Bhubaneswar, Odisha.
+            schools, colleges and the forces, and drones we design and build ourselves.
           </p>
           <div className="vh-ctas" ref={ctasRef}>
             <a className="btn-request" href="#/services">
