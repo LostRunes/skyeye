@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'motion/react'
-import { brochureCrop, newPhoto, photo } from '../cdn'
+import { brochureCrop, ik, newPhoto, photo } from '../cdn'
 import Scramble from './Scramble'
 
 // Two 21st.dev patterns, joined:
@@ -11,12 +11,40 @@ import Scramble from './Scramble'
 //   a full-screen view over a frosted backdrop and can be dragged away.
 const P = (cat, n, ratio, alt) => ({ id: `${cat}-${n}`, src: (tr) => photo(cat, n, tr), ratio, alt })
 const N = (name, ratio, alt) => ({ id: `n-${name}`, src: (tr) => newPhoto(name, tr), ratio, alt })
+// Our sky advertising at KIIT MUN 2026 (/skyeye/mun2026)
+const M = (name, ratio, alt) => ({ id: `m-${name}`, src: (tr) => ik(`mun2026/${name}.jpg`, tr), ratio, alt })
 const B = (name, ratio, alt) => ({ id: `b-${name}`, src: (tr) => brochureCrop(name, tr), ratio, alt })
 
 const CATEGORIES = [
   {
-    key: 'field',
+    key: 'sky',
     num: '01',
+    title: 'Skyvertising',
+    sub: 'Our LED and banner flights, including KIIT MUN 2026',
+    cover: ik('mun2026/front-01.jpg', 'w-900,h-1100,fo-auto,q-78'),
+    photos: [
+      M('front-01', 0.8, 'Our drone flying the LED banner at night, the Sky Eye logo facing the crowd'),
+      M('skyad-night-01', 1.5, 'Our heavy-lift drone in the night sky, lights on every arm, banner rig below'),
+      M('big-drone-01', 1.5, 'The heavy-lift drone flying a daytime banner against a blue sky'),
+      M('front-02', 0.8, 'The LED banner playing a full-colour ad in the night sky'),
+      M('skyad-night-04', 1.775, 'The LED video banner glowing above the stall lane while students film it'),
+      M('big-drone-02', 0.667, 'The heavy-lift drone carrying a printed banner over the trees'),
+      M('front-03', 1.775, 'The LED banner seen front-on above the event'),
+      M('skyad-night-02', 1.5, 'The team readying the LED banner beside the heavy-lift drone before a night flight'),
+      M('big-drone-03', 1.5, 'The big drone parked outside the stall at night, with a crowd around it'),
+      B('led-net-logo', 0.626, 'Drone flying an LED net with the Sky Eye logo at night'),
+      B('sky-is-live', 0.922, 'LED "Sky is live" banner flown above a crowd'),
+      B('flag-flight', 0.966, 'Drone flying the Indian national flag'),
+      B('awareness', 0.833, 'Lit awareness banner flown at sunset'),
+      B('your-ad-here', 0.816, 'Drone carrying a "Your ad here" banner'),
+      B('phone-promo', 0.909, 'Illuminated phone-shaped promotional banner at night'),
+      B('led-tower', 0.811, 'LED banner flown beside a lit residential tower'),
+      B('banner-tow', 0.952, 'Hexacopter carrying a printed vertical banner'),
+    ],
+  },
+  {
+    key: 'field',
+    num: '02',
     title: 'In the field',
     sub: 'Spraying, mapping, survey and inspection',
     cover: photo('agri', 131, 'w-900,h-1100,fo-auto,q-75'),
@@ -39,7 +67,7 @@ const CATEGORIES = [
   },
   {
     key: 'lab',
-    num: '02',
+    num: '03',
     title: 'In the lab',
     sub: 'R&D benches, airframes and drone labs',
     cover: photo('labs', 590, 'w-900,h-1100,fo-auto,q-75'),
@@ -60,7 +88,7 @@ const CATEGORIES = [
   },
   {
     key: 'classroom',
-    num: '03',
+    num: '04',
     title: 'In the classroom',
     sub: 'Schools, universities, police and forces',
     cover: newPhoto('classroom-hall', 'w-900,h-1100,fo-auto,q-78'),
@@ -80,23 +108,6 @@ const CATEGORIES = [
       P('govt', 580, 1.333, 'Drone airborne during a police demonstration'),
       P('edu', 416, 1.775, 'Children with lit drones in a space-themed lab'),
       P('edu', 422, 1.333, 'Startup event delegation photo on a red carpet'),
-    ],
-  },
-  {
-    key: 'sky',
-    num: '04',
-    title: 'Skyvertising',
-    sub: 'Banners and LED displays in the sky',
-    cover: brochureCrop('led-net-logo', 'w-900,h-1100,fo-auto,q-75'),
-    photos: [
-      B('led-net-logo', 0.626, 'Drone flying an LED net with the Sky Eye logo at night'),
-      B('sky-is-live', 0.922, 'LED "Sky is live" banner flown above a crowd'),
-      B('flag-flight', 0.966, 'Drone flying the Indian national flag'),
-      B('awareness', 0.833, 'Lit awareness banner flown at sunset'),
-      B('your-ad-here', 0.816, 'Drone carrying a "Your ad here" banner'),
-      B('phone-promo', 0.909, 'Illuminated phone-shaped promotional banner at night'),
-      B('led-tower', 0.811, 'LED banner flown beside a lit residential tower'),
-      B('banner-tow', 0.952, 'Hexacopter carrying a printed vertical banner'),
     ],
   },
   {
@@ -233,7 +244,7 @@ function Viewer({ items, index, originId, onClose, onStep }) {
 }
 
 export default function PhotoGrid() {
-  const [active, setActive] = useState('field')
+  const [active, setActive] = useState('sky')
   const [showAll, setShowAll] = useState(false)
   const [open, setOpen] = useState(-1)
   const [originId, setOriginId] = useState(null)
