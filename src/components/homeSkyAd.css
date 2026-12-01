@@ -390,3 +390,23 @@
     max-height: 18vh;
   }
 }
+
+/* Home services: the service name is the headline, the tagline sits under it
+   smaller; both decode from jumbled text (HomeServices.jsx) */
+.hs-name {
+  margin: 0;
+  font-size: clamp(32px, 4.2vw, 58px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}
+.hs-title.hs-title--sub {
+  margin-top: 0.15rem;
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--color-primary);
+}

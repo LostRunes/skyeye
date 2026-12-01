@@ -1,5 +1,64 @@
 import { brochureCrop, CLIPS, SKYAD, ik, photo } from '../cdn'
+import { useEffect, useRef, useState } from 'react'
 import HoverVideo from './HoverVideo'
+import Scramble from './Scramble'
+
+// Replays a counter each time the element scrolls into view, so the
+// jumbled-text headings decode as each service block arrives.
+function useInView(ref) {
+  const [n, setN] = useState(0)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setN((v) => v + 1), { threshold: 0.35 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [ref])
+  return n
+}
+
+function ServiceHeading({ kicker, title, hostRef }) {
+  const seen = useInView(hostRef)
+  return (
+    <>
+      <h3 className="hs-name">
+        <Scramble text={kicker} replay={seen} hover hoverRef={hostRef} duration={900} />
+      </h3>
+      <p className="hs-title hs-title--sub">
+        <Scramble text={title} replay={seen} duration={1100} />
+      </p>
+    </>
+  )
+}
+
+function ServiceBlock({ b, i }) {
+  const ref = useRef(null)
+  return (
+    <article ref={ref} className={`hs-block${i % 2 ? ' hs-block--flip' : ''}`}>
+        <a className="hs-media" href={b.page} aria-label={`${b.kicker} — full page`}>
+          <HoverVideo img={b.img} video={b.video} alt={b.alt} trigger=".hs-block" />
+          <span className="hs-num">{b.num}</span>
+        </a>
+        <div className="hs-body">
+          <ServiceHeading kicker={b.kicker} title={b.title} hostRef={ref} />
+          <p className="hs-text">{b.text}</p>
+          <ul className="hs-chips">
+            {b.chips.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
+          <div className="hs-actions">
+            <a className="btn-request btn-request--sm" href="#/contact" data-service={b.service}>
+              Request this service
+            </a>
+            <a className="hs-more" href={b.page}>
+              View full page →
+            </a>
+          </div>
+        </div>
+    </article>
+  )
+}
 
 // Home-page summary of the two services (training has its own section). Each block gives the gist and
 // links through to its full page.
@@ -57,30 +116,7 @@ export default function HomeServices() {
 
         <div className="home-services-list">
           {BLOCKS.map((b, i) => (
-            <article key={b.num} className={`hs-block${i % 2 ? ' hs-block--flip' : ''}`}>
-              <a className="hs-media" href={b.page} aria-label={`${b.kicker} — full page`}>
-                <HoverVideo img={b.img} video={b.video} alt={b.alt} trigger=".hs-block" />
-                <span className="hs-num">{b.num}</span>
-              </a>
-              <div className="hs-body">
-                <span className="sky-kicker">{b.kicker}</span>
-                <h3 className="hs-title">{b.title}</h3>
-                <p className="hs-text">{b.text}</p>
-                <ul className="hs-chips">
-                  {b.chips.map((c) => (
-                    <li key={c}>{c}</li>
-                  ))}
-                </ul>
-                <div className="hs-actions">
-                  <a className="btn-request btn-request--sm" href="#/contact" data-service={b.service}>
-                    Request this service
-                  </a>
-                  <a className="hs-more" href={b.page}>
-                    View full page →
-                  </a>
-                </div>
-              </div>
-            </article>
+            <ServiceBlock key={b.num} b={b} i={i} />
           ))}
         </div>
       </div>
