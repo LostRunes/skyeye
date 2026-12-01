@@ -41,8 +41,9 @@ export const previewClip = (name, w = 720) => cloudVideo(`skyeye/video/${name}`,
  */
 export const SKYAD = {
   img: (tr = 'w-1200,q-80') => ik('mun2026/skyad-night-04.jpg', `${tr},e-contrast,e-sharpen-40`),
-  video: ik('mun2026/video/skyad-02.mp4', 'orig-true'),
-  poster: ik('mun2026/video/skyad-02.jpg', 'w-1280,q-80'),
+  // the LED banner hanging front-on under the drone, playing ads, crowd watching
+  video: ik('mun2026/video/skyad-banner-01.mp4', 'orig-true'),
+  poster: ik('mun2026/video/skyad-banner-01.jpg', 'w-900,q-82'),
   alt: 'Sky Eye LED banner flown by drone over the crowd at KIIT MUN 2026, with students filming it',
 }
 

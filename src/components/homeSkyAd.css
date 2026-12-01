@@ -214,3 +214,103 @@
   text-decoration: underline;
   text-underline-offset: 5px;
 }
+
+/* Photo tiles that play their clip on hover */
+.hsa-tile {
+  position: relative;
+}
+.hsa-tile img,
+.hsa-tile video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hsa-tile-play {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.hsa-tile:hover .hsa-tile-play {
+  opacity: 0;
+}
+
+/* Home overview panel: footage carousel (Hero.jsx) */
+.feed-carousel .feed-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.feed-carousel .feed-slide.is-on {
+  opacity: 1;
+}
+.feed-carousel .feed-slide img,
+.feed-carousel .feed-slide video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: none;
+  background: #000;
+}
+.feed-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-top: -20px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  cursor: pointer;
+}
+.feed-arrow:hover {
+  background: #ff5a1f;
+  border-color: #ff5a1f;
+}
+.feed-arrow--prev {
+  left: 0.75rem;
+}
+.feed-arrow--next {
+  right: 0.75rem;
+}
+.feed-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.9rem;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.feed-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+}
+.feed-dots button.is-on {
+  width: 22px;
+  border-radius: 4px;
+  background: #ff5a1f;
+}
+.feed-carousel .hud-crosshair,
+.feed-carousel .hud-overlay {
+  z-index: 2;
+}

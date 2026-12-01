@@ -17,7 +17,7 @@ function Video({ v, featured = false }) {
     return () => io.disconnect()
   }, [featured])
   return (
-    <figure className={`evr-video${featured ? ' is-featured' : ''}`}>
+    <figure className={`evr-video${featured ? ' is-featured' : ''}${v.tall ? ' is-tall' : ''}`}>
       <video
         ref={ref}
         src={v.src}

@@ -283,3 +283,9 @@
   color: inherit;
   text-decoration: underline;
 }
+
+/* Portrait (phone) clips keep their shape */
+.evr-video.is-tall video {
+  aspect-ratio: 9 / 16;
+  max-height: 620px;
+}

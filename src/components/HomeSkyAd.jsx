@@ -1,12 +1,22 @@
 import { useEffect, useRef } from 'react'
 import { SKYAD } from '../cdn'
 import { BannerStage } from './SkyBanner3D'
+import HoverVideo from './HoverVideo'
+import { ik } from '../cdn'
 import { MUN_RECAP } from '../data/munRecap'
 import './homeSkyAd.css'
 
 // Home page, right under the hero: sky advertising as the headline service —
 // a real clip of our sky advertising, photos from KIIT MUN 2026 and a direct
 // "Book sky advertising" button (contact form → Zoho CRM lead).
+
+// Real stills from our KIIT MUN 2026 footage; hover (or scroll past on a phone) plays the clip
+const TILES = [
+  { name: 'tile-a', alt: 'The drone-flown LED banner playing an ad above the crowd at KIIT MUN 2026' },
+  { name: 'tile-b', alt: 'The LED banner showing event footage, front-on, as people watch' },
+  { name: 'tile-c', alt: 'The banner showing the Sky Eye logo and “Contact us” in the night sky' },
+  { name: 'tile-d', alt: 'Our drone flying a client’s ad high in the night sky' },
+]
 
 const FORMATS = [
   { icon: 'grid_on', title: 'LED net banners', desc: 'Bright, animated displays readable from far away at night.' },
@@ -17,9 +27,7 @@ const FORMATS = [
 
 export default function HomeSkyAd() {
   const videoRef = useRef(null)
-  const lead = MUN_RECAP.videos[0] || { src: SKYAD.video, poster: SKYAD.poster, title: 'Our heavy-lift drone lifting the LED banner in front of the crowd at KIIT MUN' }
-  // Only real photos of our sky advertising at the event
-  const photos = MUN_RECAP.photos.filter((p) => p.skyad).slice(0, 4)
+  const lead = MUN_RECAP.videos.find((v) => v.src.includes('skyad-03')) || { src: SKYAD.video, poster: SKYAD.poster, title: 'Our LED banner flown over the crowd at KIIT MUN' }
 
   useEffect(() => {
     const el = videoRef.current
@@ -80,9 +88,17 @@ export default function HomeSkyAd() {
         </div>
 
         <div className="hsa-photos">
-          {photos.map((p) => (
-            <figure key={p.src}>
-              <img src={p.tall || p.src} alt={p.alt} loading="lazy" />
+          {TILES.map((t) => (
+            <figure key={t.name} className="hsa-tile">
+              <HoverVideo
+                img={ik(`mun2026/video/${t.name}.jpg`, 'w-700,q-82')}
+                video={ik(`mun2026/video/${t.name}.mp4`, 'orig-true')}
+                alt={t.alt}
+                trigger=".hsa-tile"
+              />
+              <span className="hsa-tile-play" aria-hidden="true">
+                <span className="material-symbols-outlined">play_arrow</span>
+              </span>
             </figure>
           ))}
         </div>

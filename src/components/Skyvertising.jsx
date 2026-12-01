@@ -7,7 +7,7 @@ import useIsMobile from '../hooks/useIsMobile'
 // on screen; reduced-motion visitors get the still.
 const LEAD_VIDEO = SKYAD.video
 const LEAD_POSTER = SKYAD.poster
-const LEAD_ALT = 'Our heavy-lift drone lifting an LED banner in front of the crowd at KIIT MUN 2026'
+const LEAD_ALT = 'Our drone-flown LED banner playing ads front-on above the crowd at KIIT MUN 2026'
 
 function LeadVideo() {
   const ref = useRef(null)
