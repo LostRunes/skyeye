@@ -93,7 +93,7 @@ const WALL = [
   { img: 'mun-skyad-night-02', src: ik('mun2026/skyad-night-02.jpg', 'w-560,q-78'), alt: 'The team readying the LED banner beside the heavy-lift drone before a night flight at KIIT MUN' },
 ]
 
-function LoopVideo({ name, label }) {
+function LoopVideo({ name, label, src, posterSrc }) {
   const ref = useRef(null)
   const isMobile = useIsMobile()
   useEffect(() => {
@@ -105,8 +105,9 @@ function LoopVideo({ name, label }) {
     io.observe(v)
     return () => io.disconnect()
   }, [isMobile])
-  if (isMobile) return <img src={poster(name)} alt={label} loading="lazy" />
-  return <video ref={ref} src={clip(name)} poster={poster(name)} muted loop playsInline preload="none" aria-label={label} />
+  const still = posterSrc || poster(name)
+  if (isMobile) return <img src={still} alt={label} loading="lazy" />
+  return <video ref={ref} src={src || clip(name)} poster={still} muted loop playsInline preload="none" aria-label={label} />
 }
 
 export default function Skyvertising() {
@@ -178,8 +179,12 @@ export default function Skyvertising() {
             </figure>
           ))}
           <figure className="sky-wall-item sky-wall-item--video sky-wall-item--video-b" role="listitem">
-            <LoopVideo name="night-drone-crowd" label="Lit drone hovering over a crowd at a night event" />
-            <figcaption>NIGHT SHOW · LIVE CROWD</figcaption>
+            <LoopVideo
+              src={ik('mun2026/video/skyad-03.mp4', 'orig-true')}
+              posterSrc={ik('mun2026/video/skyad-03.jpg', 'w-900,q-80')}
+              label="Our LED banner flown over the crowd and stall row at KIIT MUN 2026, filmed from above"
+            />
+            <figcaption>KIIT MUN 2026 · LIVE CROWD</figcaption>
           </figure>
         </div>
 

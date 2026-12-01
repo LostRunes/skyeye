@@ -74,7 +74,7 @@ const PANELS = [
     ],
     cardsLabel: 'Services',
     cards: [
-      { href: '#/services/skyvertising', label: 'Skyvertising', img: brochureCrop('sky-is-live', 'w-560,h-350,fo-auto') },
+      { href: '#/services/skyvertising', label: 'Skyvertising', img: ik('mun2026/skyad-night-01.jpg', 'w-560,h-350,fo-auto') },
       { href: '#/services/swarm-drones', label: 'Swarm Drones', img: ik('services/swarm-drones.jpg', 'w-560,h-350,fo-auto') },
       { href: '#/services/drone-as-a-service', label: 'Drone as a Service', img: photo('agri', 141, 'w-560,h-350,fo-auto') },
     ],

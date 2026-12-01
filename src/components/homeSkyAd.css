@@ -17,9 +17,18 @@
   align-items: end;
 }
 
-@media (min-width: 900px) {
+/* The 3D drone towing the Sky Eye banner (same as the Skyvertising page) */
+.hsa .hsa-banner {
+  height: clamp(300px, 46vw, 420px);
+}
+
+@media (min-width: 1100px) {
   .hsa-head {
-    grid-template-columns: 1.1fr 1fr;
+    grid-template-columns: 1.05fr 0.9fr 1fr;
+    align-items: center;
+  }
+  .hsa .hsa-banner {
+    height: clamp(360px, 32vw, 460px);
   }
 }
 

@@ -1,17 +1,12 @@
 import { useEffect, useRef } from 'react'
-import { SKYAD, brochureCrop } from '../cdn'
+import { SKYAD } from '../cdn'
+import { BannerStage } from './SkyBanner3D'
 import { MUN_RECAP } from '../data/munRecap'
 import './homeSkyAd.css'
 
 // Home page, right under the hero: sky advertising as the headline service —
 // a real clip of our sky advertising, photos from KIIT MUN 2026 and a direct
 // "Book sky advertising" button (contact form → Zoho CRM lead).
-const FALLBACK_PHOTOS = [
-  { src: brochureCrop('led-tower', 'w-700,h-520,fo-auto,q-78'), alt: 'LED banner flown beside a lit residential tower at night' },
-  { src: brochureCrop('sky-is-live', 'w-700,h-520,fo-auto,q-78'), alt: 'Drone flying a “Sky is live” LED banner above a crowd' },
-  { src: brochureCrop('flag-flight', 'w-700,h-520,fo-auto,q-78'), alt: 'Drone carrying a flag banner across the sky' },
-  { src: brochureCrop('your-ad-here-led', 'w-700,h-520,fo-auto,q-78'), alt: 'LED banner reading “Your ad here” flown at night' },
-]
 
 const FORMATS = [
   { icon: 'grid_on', title: 'LED net banners', desc: 'Bright, animated displays readable from far away at night.' },
@@ -23,7 +18,8 @@ const FORMATS = [
 export default function HomeSkyAd() {
   const videoRef = useRef(null)
   const lead = MUN_RECAP.videos[0] || { src: SKYAD.video, poster: SKYAD.poster, title: 'Our heavy-lift drone lifting the LED banner in front of the crowd at KIIT MUN' }
-  const photos = (MUN_RECAP.photos.filter((p) => p.skyad).length >= 4 ? MUN_RECAP.photos.filter((p) => p.skyad) : FALLBACK_PHOTOS).slice(0, 4)
+  // Only real photos of our sky advertising at the event
+  const photos = MUN_RECAP.photos.filter((p) => p.skyad).slice(0, 4)
 
   useEffect(() => {
     const el = videoRef.current
@@ -45,6 +41,7 @@ export default function HomeSkyAd() {
               LOOK UP FOR.
             </h2>
           </div>
+          <BannerStage className="hsa-banner" />
           <div className="hsa-intro">
             <p>
               We fly your brand above events, launches and campaigns — LED and banner displays carried by our drones,
