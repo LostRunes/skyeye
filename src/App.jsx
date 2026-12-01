@@ -45,12 +45,11 @@ const PAGES = {
         <HomeHero />
         <HomeSkyAd />
         <Hero />
-        {/* Quadcopter build section, hidden for now (still on the About page):
+        {/* What we do: the quadcopter builds on the right while our services
+            step through on the left, then the services section follows */}
         <div id="home-about" className="anchor-block">
-          <DroneAssembly more="#/about" />
+          <DroneAssembly variant="services" />
         </div>
-        */}
-        <div id="home-about" className="anchor-block" />
         <HomeServices />
         <div id="home-clients" className="anchor-block">
           <Clients id="home-clients-list" label="OUR CLIENTS" more="#/about?to=clients" strip />

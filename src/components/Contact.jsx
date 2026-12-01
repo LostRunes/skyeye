@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CONTACTS, SKYAD, brochureCrop } from '../cdn'
+import { CONTACTS, brochureCrop, ik } from '../cdn'
 import { takePendingService } from '../router'
 import { REACH_PATTERN, REACH_TITLE, SOURCE, reachFields, useLeadForm } from '../lib/zohoLead'
 import { LeadError, LeadSent } from './LeadStatus'
@@ -87,7 +87,7 @@ export default function Contact() {
           <div className="cta-right">
             <form className="contact-form" onSubmit={submit}>
               <div className="contact-form-media" aria-hidden="true">
-                <img src={SKYAD.img('w-900,h-360,fo-auto,q-78')} alt="" loading="lazy" />
+                <img src={ik('mun2026/big-drone-01.jpg', 'w-900,h-360,fo-auto,q-80')} alt="" loading="lazy" />
               </div>
               {lead.status === 'sent' ? (
                 <LeadSent

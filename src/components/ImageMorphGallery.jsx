@@ -12,6 +12,42 @@ gsap.registerPlugin(ScrollTrigger)
 // `title`/`desc` feed the hover preview panel on the left.
 const GALLERY_IMAGES = [
   {
+    src: ik('mun2026/front-01.jpg', 'w-640,h-640,fo-auto,q-72'),
+    title: 'Sky Advertising, Live',
+    desc: 'Our drone flying the LED banner over KIIT MUN 2026 — the Sky Eye logo facing the crowd below.',
+    alt: 'Drone flying an LED banner with the Sky Eye logo at night',
+  },
+  {
+    src: ik('mun2026/big-drone-01.jpg', 'w-640,h-640,fo-auto,q-72'),
+    title: 'Banner Flight, Daytime',
+    desc: 'The heavy-lift drone towing a printed banner across a clear sky.',
+    alt: 'Heavy-lift drone flying a banner against a blue sky',
+  },
+  {
+    src: ik('mun2026/front-02.jpg', 'w-640,h-640,fo-auto,q-72'),
+    title: 'A Client’s Ad, In The Sky',
+    desc: 'A full-colour ad played on the drone-lifted LED banner, high above the event.',
+    alt: 'LED banner playing a colour ad in the night sky',
+  },
+  {
+    src: ik('mun2026/skyad-night-01.jpg', 'w-640,h-640,fo-auto,q-72'),
+    title: 'Night Flight',
+    desc: 'Lights on every arm as the heavy-lift drone climbs with the banner rig below.',
+    alt: 'Heavy-lift drone with lit arms in the night sky',
+  },
+  {
+    src: ik('mun2026/skyad-night-04.jpg', 'w-640,h-640,fo-auto,q-72'),
+    title: 'Over The Stall Lane',
+    desc: 'The LED video banner glowing above the crowd while students film it.',
+    alt: 'LED video banner above a crowd at night',
+  },
+  {
+    src: ik('mun2026/skyad-night-02.jpg', 'w-640,h-640,fo-auto,q-72'),
+    title: 'Pre-Flight',
+    desc: 'The crew readying the LED banner beside the heavy-lift drone before a night flight.',
+    alt: 'Team preparing an LED banner beside a large drone',
+  },
+  {
     src: ik('stock/field-01.jpg', 'w-640,q-70'),
     title: 'Recognition On Stage',
     desc: 'The Sky Eye team collecting certificates at a state startup showcase — the programme that opened our first school partnerships.',
