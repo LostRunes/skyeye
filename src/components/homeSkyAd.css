@@ -314,3 +314,26 @@
 .feed-carousel .hud-overlay {
   z-index: 2;
 }
+
+/* Home hero: photo-real drone (FrameDrone.jsx) */
+.cad-hero-canvas .frame-drone {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Home hero is pinned while the drone is scrubbed (CadHero.jsx) */
+.cad-hero-track {
+  position: relative;
+  height: 240vh;
+}
+.cad-hero-track > .cad-hero {
+  position: sticky;
+  top: 4rem;
+  height: calc(100svh - 4rem);
+}
+.cad-hero-track .cad-hero-canvas {
+  cursor: default;
+}

@@ -32,7 +32,7 @@ const OUT = 1.3 // sweep: solid → blueprint
 const HOLD = 0.8
 const BACK = 1.4 // sweep: blueprint → solid
 
-export function mountHero(container, { dark = false, labels = [], modelUrl = '/models/quad-assembly.glb' } = {}) {
+export function mountHero(container, { dark = false, labels = [], modelUrl = '/models/quad-assembly.glb', centered = false } = {}) {
   let disposed = false
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
@@ -297,9 +297,16 @@ export function mountHero(container, { dark = false, labels = [], modelUrl = '/m
 
     // Framing: drone to the right of the copy on wide screens, above it on tall ones
     // Phones: fit the drone's span to the box width, centred
-    const dist = wide ? 6.3 : Math.min(Math.max(3.9 / (0.536 * camera.aspect), 5), 13)
-    camera.position.set(0, wide ? 1.35 : 1.15, dist)
-    camera.lookAt(wide ? -1.35 : 0, wide ? 0.05 : 0.12, 0)
+    if (centered) {
+      // Fit the drone's span to the box, centred (courses page)
+      const d = Math.min(Math.max(3.4 / (0.536 * Math.min(camera.aspect, 1.8)), 4.2), 11)
+      camera.position.set(0, 1.2, d)
+      camera.lookAt(0, 0.12, 0)
+    } else {
+      const dist = wide ? 6.3 : Math.min(Math.max(3.9 / (0.536 * camera.aspect), 5), 13)
+      camera.position.set(0, wide ? 1.35 : 1.15, dist)
+      camera.lookAt(wide ? -1.35 : 0, wide ? 0.05 : 0.12, 0)
+    }
 
     // 1. Edges draw in, part by part
     const drawK = (part) => {
