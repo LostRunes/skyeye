@@ -7,10 +7,10 @@ import { useImageSequence } from '../hooks/useImageSequence'
 // Draws into a canvas that fills its parent; the drone sits in the right part
 // of the box on wide screens and across the top on phones.
 const SEQUENCES = [
-  { key: 'assembly', folder: `${CDN}/frames2`, count: 90 },
+  { key: 'assembly', folder: `${CDN}/frames2`, count: 110 },
   { key: 'flight', folder: `${CDN}/frames`, count: 57 },
 ]
-const SPLIT = 0.55 // share of the scroll spent on the assembly
+const SPLIT = 0.6 // share of the scroll spent on the assembly (ends zoomed into the camera)
 const FADE = 0.08 // the drone fades in from black over the first bit of scroll
 
 export default function FrameDrone({ progressRef }) {

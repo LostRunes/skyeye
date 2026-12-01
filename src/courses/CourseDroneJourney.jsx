@@ -11,7 +11,7 @@ import { importScene, resilient } from '../three/resilient'
 // the right edge as the hero scrolls away, and three text beats on the left
 // tie each stage to a course.
 const SEQUENCES = [
-  { key: 'assembly', folder: `${CDN}/frames2`, count: 90 },
+  { key: 'assembly', folder: `${CDN}/frames2`, count: 110 },
   { key: 'flight', folder: `${CDN}/frames`, count: 57 },
 ]
 
