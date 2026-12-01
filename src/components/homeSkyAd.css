@@ -410,3 +410,79 @@
   letter-spacing: -0.01em;
   color: var(--color-secondary);
 }
+
+/* Service tour (FlyingDrone.jsx): room above each service block for the drone
+   to hover in, the light beam it shines, and the lit / dimmed blocks */
+#home-services .hs-block {
+  padding-top: clamp(150px, 26vh, 240px);
+}
+#home-services .home-services-list {
+  gap: 0;
+}
+#home-services .hs-block .hs-media {
+  filter: brightness(calc(1 + var(--lit, 0) * 0.14));
+  box-shadow: 0 0 calc(var(--lit, 0) * 80px) rgba(255, 186, 120, calc(var(--lit, 0) * 0.32));
+}
+#home-services .hs-block {
+  opacity: calc(1 - (var(--any-lit, 0) - var(--lit, 0)) * 0.45);
+}
+.drone-beam {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 39;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.drone-beam-a {
+  stop-color: rgb(255, 238, 205);
+  stop-opacity: 0.5;
+}
+.drone-beam-b {
+  stop-color: rgb(255, 222, 180);
+  stop-opacity: 0.2;
+}
+.drone-beam-c {
+  stop-color: rgb(255, 214, 160);
+  stop-opacity: 0;
+}
+.drone-beam-pool-a {
+  stop-color: rgb(255, 228, 185);
+  stop-opacity: 0.42;
+}
+.drone-beam-pool-b {
+  stop-color: rgb(255, 228, 185);
+  stop-opacity: 0;
+}
+:root:not([data-theme='dark']) .drone-beam {
+  mix-blend-mode: normal;
+}
+:root:not([data-theme='dark']) #home-services .hs-block {
+  opacity: calc(1 - (var(--any-lit, 0) - var(--lit, 0)) * 0.22);
+}
+:root:not([data-theme='dark']) .drone-beam-a {
+  stop-color: rgb(255, 160, 80);
+  stop-opacity: 0.42;
+}
+:root:not([data-theme='dark']) .drone-beam-b {
+  stop-color: rgb(255, 170, 100);
+  stop-opacity: 0.14;
+}
+:root:not([data-theme='dark']) .drone-beam-c {
+  stop-color: rgb(255, 170, 100);
+  stop-opacity: 0;
+}
+:root:not([data-theme='dark']) .drone-beam-pool-a {
+  stop-color: rgb(255, 200, 140);
+  stop-opacity: 0.3;
+}
+:root:not([data-theme='dark']) .drone-beam-pool-b {
+  stop-color: rgb(255, 160, 90);
+  stop-opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .drone-beam {
+    display: none;
+  }
+}
