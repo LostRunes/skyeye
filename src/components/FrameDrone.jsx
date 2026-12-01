@@ -11,6 +11,7 @@ const SEQUENCES = [
   { key: 'flight', folder: `${CDN}/frames`, count: 57 },
 ]
 const SPLIT = 0.55 // share of the scroll spent on the assembly
+const FADE = 0.08 // the drone fades in from black over the first bit of scroll
 
 export default function FrameDrone({ progressRef }) {
   const canvasRef = useRef(null)
@@ -43,7 +44,8 @@ export default function FrameDrone({ progressRef }) {
       else img = nearest(images.flight, Math.round(((p - SPLIT) / (1 - SPLIT)) * (F - 1))) || nearest(images.assembly, A - 1)
       const key = img ? img.src : ''
       const rect0 = canvas.getBoundingClientRect()
-      const sig = `${key}|${rect0.width}|${rect0.height}`
+      const alpha = Math.min(Math.max(p / FADE, 0), 1)
+      const sig = `${key}|${rect0.width}|${rect0.height}|${alpha.toFixed(2)}`
       if (sig === shown) return // nothing changed since the last draw
       shown = sig
       const rect = canvas.getBoundingClientRect()
@@ -66,7 +68,10 @@ export default function FrameDrone({ progressRef }) {
       const s = Math.min(bw / img.naturalWidth, bh / img.naturalHeight)
       const dw = img.naturalWidth * s
       const dh = img.naturalHeight * s
+      if (alpha <= 0) return // page just loaded: the hero starts black
+      ctx.globalAlpha = alpha
       ctx.drawImage(img, bx + (bw - dw) / 2, by + (bh - dh) / 2, dw, dh)
+      ctx.globalAlpha = 1
     }
     raf = requestAnimationFrame(draw)
     return () => {
