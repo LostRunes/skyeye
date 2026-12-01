@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import { clamp, piecewise, beatVisibility, smoothstep } from '../utils/motion'
 import { CDN } from '../cdn'
 import { useImageSequence } from '../hooks/useImageSequence'
-import { importScene, resilient } from '../three/resilient'
 
 // The scroll-scrubbed drone from the first drafts of the main site, reused on
 // the courses site right after the hero. The same two acts, in the same
@@ -11,7 +10,7 @@ import { importScene, resilient } from '../three/resilient'
 // the right edge as the hero scrolls away, and three text beats on the left
 // tie each stage to a course.
 const SEQUENCES = [
-  { key: 'assembly', folder: `${CDN}/frames2`, count: 110 },
+  { key: 'assembly', folder: `${CDN}/frames2`, count: 90 },
   { key: 'flight', folder: `${CDN}/frames`, count: 57 },
 ]
 
@@ -95,23 +94,7 @@ export default function CourseDroneJourney() {
   const reducedRef = useRef(false)
 
   const [near, setNear] = useState(false)
-  // The photo frame sequence now plays in the home hero; here the live 3D
-  // drone stands in (the empty canvas keeps the scroll choreography intact).
-  const { images, progress } = useImageSequence(SEQUENCES, false)
-  const threeRef = useRef(null)
-  useEffect(() => {
-    if (!near) return undefined
-    let scene = null
-    let cancelled = false
-    importScene(() => import('../three/heroScene.js')).then(({ mountHero }) => {
-      if (cancelled || !threeRef.current) return
-      scene = resilient(mountHero, threeRef.current, { dark: true, labels: [], centered: true })
-    }).catch(() => {})
-    return () => {
-      cancelled = true
-      scene?.dispose()
-    }
-  }, [near])
+  const { images, progress } = useImageSequence(SEQUENCES, near)
   const renderRef = useRef(() => {})
 
   useEffect(() => {
@@ -251,7 +234,6 @@ export default function CourseDroneJourney() {
         <div className="cs-journey-grid" aria-hidden="true" />
         <div className="cs-journey-drone" ref={wrapRef} aria-hidden="true">
           <canvas ref={canvasRef} />
-          <div className="cs-journey-3d" ref={threeRef} />
         </div>
         <div className="cs-wrap cs-journey-copy">
           {BEATS.map((b, i) => (
@@ -265,6 +247,7 @@ export default function CourseDroneJourney() {
             </div>
           ))}
         </div>
+        {near && progress < 0.3 && <span className="cs-journey-loading">Loading flight frames · {Math.round(progress * 100)}%</span>}
         <div className="cs-journey-bar" aria-hidden="true">
           <span ref={barRef} />
         </div>
