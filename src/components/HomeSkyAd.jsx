@@ -32,7 +32,7 @@ export default function HomeSkyAd() {
   useEffect(() => {
     const el = videoRef.current
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? el.play().catch(() => {}) : el.pause()), { threshold: 0.3 })
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? el.play().catch(() => { }) : el.pause()), { threshold: 0.3 })
     io.observe(el)
     return () => io.disconnect()
   }, [])
@@ -44,7 +44,7 @@ export default function HomeSkyAd() {
           <div>
             <span className="hsa-kicker">SKY ADVERTISING · OUR SIGNATURE SERVICE</span>
             <h2 className="hsa-title" id="hsa-title">
-              THE AD PEOPLE
+              THE BRAND PEOPLE
               <br />
               LOOK UP FOR.
             </h2>
