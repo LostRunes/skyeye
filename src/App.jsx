@@ -27,6 +27,7 @@ import { SKYLINE } from './data/footage'
 import Gallery from './components/Gallery'
 import Events from './components/Events'
 import Clients from './components/Clients'
+import Founders from './components/Founders'
 import ImageMorphGallery from './components/ImageMorphGallery'
 import Contact from './components/Contact'
 import RequestBand from './components/RequestBand'
@@ -68,6 +69,7 @@ const PAGES = {
     render: () => (
       <>
         <DroneAssembly />
+        <Founders />
         <VideoStrip clip={SKYLINE} />
         <Engineering />
         <RnD />
