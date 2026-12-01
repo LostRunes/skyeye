@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { brochureCrop, clip, poster } from '../cdn'
+import { SKYAD, brochureCrop } from '../cdn'
 import { MUN_RECAP } from '../data/munRecap'
 import './homeSkyAd.css'
 
@@ -22,7 +22,7 @@ const FORMATS = [
 
 export default function HomeSkyAd() {
   const videoRef = useRef(null)
-  const lead = MUN_RECAP.videos[0] || { src: clip('led-net-city-live'), poster: poster('led-net-city-live'), title: 'Sky Eye LED banner flown over the city at night' }
+  const lead = MUN_RECAP.videos[0] || { src: SKYAD.video, poster: SKYAD.poster, title: 'Our heavy-lift drone lifting the LED banner in front of the crowd at KIIT MUN' }
   const photos = (MUN_RECAP.photos.filter((p) => p.skyad).length >= 4 ? MUN_RECAP.photos.filter((p) => p.skyad) : FALLBACK_PHOTOS).slice(0, 4)
 
   useEffect(() => {

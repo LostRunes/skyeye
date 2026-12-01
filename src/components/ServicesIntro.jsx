@@ -1,4 +1,4 @@
-import { brochureCrop, CLIPS, ik, photo } from '../cdn'
+import { brochureCrop, CLIPS, SKYAD, ik, photo } from '../cdn'
 import HoverVideo from './HoverVideo'
 
 const services = [
@@ -7,8 +7,8 @@ const services = [
     href: '#/services/skyvertising',
     title: 'SKYVERTISING',
     desc: 'Advertising in the sky — banner towing, skywriting, drone advertising and illuminated sky displays for events, launches and campaigns.',
-    img: brochureCrop('led-net-city', 'w-480,h-300,fo-auto'),
-    alt: 'Heavy-lift drone carrying an LED net banner over a city skyline at night',
+    img: SKYAD.img('w-480,h-300,fo-auto'),
+    alt: SKYAD.alt,
     video: CLIPS.skyvertising,
   },
   {

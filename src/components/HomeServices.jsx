@@ -1,4 +1,4 @@
-import { brochureCrop, CLIPS, ik, photo } from '../cdn'
+import { brochureCrop, CLIPS, SKYAD, ik, photo } from '../cdn'
 import HoverVideo from './HoverVideo'
 
 // Home-page summary of the two services (training has its own section). Each block gives the gist and
@@ -10,8 +10,8 @@ const BLOCKS = [
     title: 'Your brand in the sky.',
     text: 'Advertising that takes your brand beyond traditional media — banners and LED displays flown above events, launches and public gatherings, day or night.',
     chips: ['Banner Towing', 'Skywriting', 'Aerial Advertising', 'Drone Advertising', 'Sky Displays'],
-    img: brochureCrop('led-net-city', 'w-1100,h-760,fo-auto,q-78'),
-    alt: 'Drone flying an LED net with the Sky Eye logo over a night skyline',
+    img: SKYAD.img('w-1100,h-760,fo-auto,q-80'),
+    alt: SKYAD.alt,
     video: CLIPS.skyvertising,
     page: '#/services/skyvertising',
     service: 'Skyvertising',

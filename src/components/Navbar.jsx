@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { brochureCrop, CONTACTS, ik, newPhoto, photo } from '../cdn'
+import { brochureCrop, CONTACTS, SKYAD, ik, newPhoto, photo } from '../cdn'
 import { useTheme } from '../hooks/useTheme'
 import Scramble from './Scramble'
 import { COURSES } from '../data/courses'
@@ -32,7 +32,7 @@ const PANELS = [
     ],
     cardsLabel: 'Featured',
     cards: [
-      { href: '#/services/skyvertising', label: 'Skyvertising', img: brochureCrop('led-net-city', 'w-560,h-350,fo-auto') },
+      { href: '#/services/skyvertising', label: 'Skyvertising', img: SKYAD.img('w-560,h-350,fo-auto') },
       { href: '#/training', label: 'Live training', img: newPhoto('genai-speaker', 'w-560,h-350,fo-auto') },
     ],
   },
@@ -149,7 +149,7 @@ const PANELS = [
       { href: '#/contact', label: 'Enquiry form' },
     ],
     cardsLabel: 'Request',
-    cards: [{ href: '#/contact', label: 'Request a service', img: brochureCrop('led-net-city', 'w-560,h-350,fo-auto') }],
+    cards: [{ href: '#/contact', label: 'Request a service', img: SKYAD.img('w-560,h-350,fo-auto') }],
   },
 ]
 
