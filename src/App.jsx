@@ -23,7 +23,7 @@ import TrainingEnquiry from './components/TrainingEnquiry'
 import DroneService from './components/DroneService'
 import SwarmDrones from './components/SwarmDrones'
 import VideoStrip from './components/VideoStrip'
-import { SKYLINE } from './data/footage'
+import { DUSK, SKYLINE } from './data/footage'
 import Gallery from './components/Gallery'
 import Events from './components/Events'
 import Clients from './components/Clients'
@@ -56,7 +56,7 @@ const PAGES = {
         <div id="home-gallery" className="anchor-block">
           <ImageMorphGallery label="GALLERY" more="#/gallery" />
         </div>
-        <VideoStrip />
+        <VideoStrip clip={DUSK} />
         <Terrain3D />
         <div id="home-contact" className="anchor-block">
           <Contact />
