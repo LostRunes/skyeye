@@ -1,0 +1,233 @@
+.dd {
+  --ink: #f2f0eb;
+  --dim: rgba(242, 240, 235, 0.62);
+  --line: rgba(255, 255, 255, 0.1);
+  --accent: #ff5a1f;
+  min-height: 100vh;
+  /* the footage's own backdrop, so its feathered edges disappear */
+  background: #141518;
+  color: var(--ink);
+  font-family: 'Geist', system-ui, sans-serif;
+}
+
+.dd-footage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.dd-sprite {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 31;
+  height: auto;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  will-change: transform, width, opacity;
+  opacity: 0;
+}
+
+.dd-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem clamp(1rem, 4vw, 3rem);
+}
+
+.dd-brand {
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+}
+
+.dd-brand span {
+  margin-left: 0.4rem;
+  font-weight: 500;
+  color: var(--dim);
+  letter-spacing: 0.2em;
+  font-size: 0.8em;
+}
+
+.dd-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* Hero: pinned while the drone looks down at the map */
+.dd-hero {
+  position: relative;
+  height: 260vh;
+}
+
+.dd-hero-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.dd-word {
+  margin: 0;
+  font-size: clamp(90px, 21vw, 360px);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.8;
+  background: linear-gradient(180deg, #f2f0eb 30%, rgba(242, 240, 235, 0.15));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+
+.dd-hero-slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(92vw, 1500px);
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+}
+
+.dd-hero-sub {
+  position: absolute;
+  bottom: 2.2rem;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* Sections */
+.dd-sec {
+  position: relative;
+  padding: clamp(5rem, 14vh, 9rem) 0;
+  border-top: 1px solid var(--line);
+}
+
+.dd-wrap {
+  width: min(1200px, 100% - 2rem);
+  margin: 0 auto;
+}
+
+.dd-split {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  min-height: 70vh;
+}
+
+@media (min-width: 900px) {
+  .dd-split {
+    grid-template-columns: 1fr 1fr;
+  }
+  .dd-split--flip > .dd-slot {
+    order: -1;
+  }
+}
+
+.dd-slot {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.dd-slot--small {
+  width: clamp(160px, 24vw, 320px);
+  aspect-ratio: 16 / 9;
+}
+
+.dd-slot--end {
+  width: min(70vw, 620px);
+  aspect-ratio: 16 / 9;
+  margin: 0 auto 1rem;
+}
+
+.dd-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.dd-copy h2,
+.dd-end h2 {
+  margin: 0.7rem 0 0;
+  font-size: clamp(34px, 5vw, 64px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.dd-copy p {
+  margin: 1rem 0 0;
+  max-width: 34rem;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--dim);
+}
+
+.dd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.dd-cards {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 720px) {
+  .dd-cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.dd-card {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.dd-card span {
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.dd-center {
+  text-align: center;
+}
+
+.dd-btn {
+  display: inline-block;
+  margin-top: 1.6rem;
+  padding: 1rem 1.6rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+}
