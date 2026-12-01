@@ -17,6 +17,26 @@ const INTRO_END = 0.18
 const clamp01 = (v) => Math.min(Math.max(v, 0), 1)
 const ramp = (t, a, b) => clamp01((t - a) / (b - a))
 
+// One justified line of the brand: each letter is its own box, spread edge to
+// edge, and rises in on load one after another (--i sets the delay).
+function BrandLine({ text, className, from }) {
+  return (
+    <span className={`cad-brand-line ${className}`}>
+      {[...text].map((ch, i) =>
+        ch === ' ' ? null : (
+          <span
+            key={i}
+            className={text[i - 1] === ' ' ? 'cad-brand-ch cad-brand-word' : 'cad-brand-ch'}
+            style={{ '--i': from + i }}
+          >
+            {ch}
+          </span>
+        ),
+      )}
+    </span>
+  )
+}
+
 export default function CadHero() {
   const trackRef = useRef(null)
   const heroRef = useRef(null)
@@ -145,11 +165,19 @@ export default function CadHero() {
         </div>
 
         <div className="container cad-hero-content" ref={contentRef}>
-          <p className="cad-hero-title cad-hero-brand" ref={brandRef} aria-hidden="true">
-            SKY EYE
-            <br />
-            TECHNOLOGY
-          </p>
+          <div className="cad-hero-title cad-hero-brand" ref={brandRef} aria-hidden="true">
+            <span className="cad-brand-kicker">
+              <i /> DRONE SOLUTIONS · BHUBANESWAR, ODISHA
+            </span>
+            <BrandLine text="SKY EYE" className="cad-brand-l1" from={0} />
+            <BrandLine text="TECHNOLOGY" className="cad-brand-l2" from={7} />
+            <span className="cad-brand-rule" />
+            <span className="cad-brand-caption">
+              {['DRONES', '·', 'SKY ADVERTISING', '·', 'TRAINING', '·', 'R&D'].map((w, i) => (
+                <span key={i}>{w}</span>
+              ))}
+            </span>
+          </div>
           <div className="vh-eyebrow" ref={eyebrowRef}>
             <span className="vh-eyebrow-dot" />
             <span>DRONES · SKY ADVERTISING · TRAINING · R&amp;D</span>
