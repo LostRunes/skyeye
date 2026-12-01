@@ -84,20 +84,7 @@ export default function VideoStrip({ clip = ROAD }) {
               <div>
                 <span className="vs-badge">{clip.badge}</span>
                 <p className="vs-title">{clip.title}</p>
-              </div>
-              {!isMobile && (
-              <button
-                className="vs-play-btn"
-                type="button"
-                onClick={toggle}
-                title={playing ? 'Pause Stream' : 'Play Stream'}
-                aria-label={playing ? 'Pause flight footage' : 'Play flight footage'}
-              >
-                <span className="material-symbols-outlined" style={{ fontSize: '18px', display: 'block', lineHeight: 1 }}>
-                  {playing ? 'pause' : 'play_arrow'}
-                </span>
-              </button>
-              )}
+              </div>
             </div>
           </div>
 

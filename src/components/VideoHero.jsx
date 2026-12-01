@@ -172,20 +172,7 @@ export default function VideoHero() {
       </div>
 
       <div className="vh-footer" ref={cueRef}>
-        <span className="vh-coords">[ LAT 20.2961° N · LON 85.8245° E ]</span>
-        {!isMobile && (
-        <button
-          className="vh-toggle"
-          type="button"
-          onClick={toggle}
-          title={playing ? 'Pause background footage' : 'Play background footage'}
-          aria-label={playing ? 'Pause background footage' : 'Play background footage'}
-        >
-          <span className="material-symbols-outlined" style={{ fontSize: '16px', display: 'block', lineHeight: 1 }}>
-            {playing ? 'pause' : 'play_arrow'}
-          </span>
-        </button>
-        )}
+        <span className="vh-coords">[ LAT 20.2961° N · LON 85.8245° E ]</span>
       </div>
     </section>
   )
