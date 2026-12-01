@@ -45,9 +45,12 @@ const PAGES = {
         <HomeHero />
         <HomeSkyAd />
         <Hero />
+        {/* Quadcopter build section, hidden for now (still on the About page):
         <div id="home-about" className="anchor-block">
           <DroneAssembly more="#/about" />
         </div>
+        */}
+        <div id="home-about" className="anchor-block" />
         <HomeServices />
         <div id="home-clients" className="anchor-block">
           <Clients id="home-clients-list" label="OUR CLIENTS" more="#/about?to=clients" strip />
