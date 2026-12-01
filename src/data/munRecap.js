@@ -41,7 +41,8 @@ export const MUN_RECAP = {
   ],
   videos: [
     { src: vid('skyad-02'), poster: vidPoster('skyad-02'), title: 'Our heavy-lift drone lifting the LED banner in front of the crowd at KIIT MUN' },
-    { src: vid('skyad-03'), poster: vidPoster('skyad-03'), title: 'From above: the glowing banner flown over the crowd and the stall row' },
+    { src: vid('aerial-lead'), poster: vidPoster('aerial-lead'), title: 'From our second drone: the glowing banner above the crowd and the stall row' },
+    { src: vid('logo-flyin'), poster: vidPoster('logo-flyin'), title: 'The drone flying in with the Sky Eye “Contact us” banner', tall: true },
     { src: vid('skyad-banner-01'), poster: vidPoster('skyad-banner-01'), title: 'The LED banner, front-on, playing ads above the crowd', tall: true },
     { src: vid('skyad-banner-02'), poster: vidPoster('skyad-banner-02'), title: 'A client’s ad flown high in the night sky', tall: true },
     { src: vid('skyad-01'), poster: vidPoster('skyad-01'), title: 'The LED video banner over the stall lane, with students filming it' },

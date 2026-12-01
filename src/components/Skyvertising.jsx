@@ -170,8 +170,12 @@ export default function Skyvertising() {
         {/* Wall of flights */}
         <div className="sky-wall" role="list">
           <figure className="sky-wall-item sky-wall-item--video" role="listitem">
-            <LoopVideo name="drone-promotion" label="Sky Eye drone carrying a promotional banner" />
-            <figcaption>LIVE FLIGHT · DRONE PROMOTION</figcaption>
+            <LoopVideo
+              src={ik('mun2026/video/logo-flyin.mp4', 'orig-true')}
+              posterSrc={ik('mun2026/video/logo-flyin.jpg', 'w-700,q-82')}
+              label="Our drone flying in with the Sky Eye “Contact us” LED banner at night"
+            />
+            <figcaption>LIVE FLIGHT · KIIT MUN 2026</figcaption>
           </figure>
           {WALL.map((w) => (
             <figure key={w.img} className="sky-wall-item" role="listitem">

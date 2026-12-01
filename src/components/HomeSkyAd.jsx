@@ -12,9 +12,9 @@ import './homeSkyAd.css'
 
 // Real stills from our KIIT MUN 2026 footage; hover (or scroll past on a phone) plays the clip
 const TILES = [
-  { name: 'tile-a', alt: 'The drone-flown LED banner playing an ad above the crowd at KIIT MUN 2026' },
-  { name: 'tile-b', alt: 'The LED banner showing event footage, front-on, as people watch' },
+  { name: 'tile-e', alt: 'Drone-to-drone shot: our drone flying the LED banner in the night sky' },
   { name: 'tile-c', alt: 'The banner showing the Sky Eye logo and “Contact us” in the night sky' },
+  { name: 'tile-f', alt: 'Our drone flying a banner across the morning sky' },
   { name: 'tile-d', alt: 'Our drone flying a client’s ad high in the night sky' },
 ]
 
@@ -27,7 +27,7 @@ const FORMATS = [
 
 export default function HomeSkyAd() {
   const videoRef = useRef(null)
-  const lead = MUN_RECAP.videos.find((v) => v.src.includes('skyad-03')) || { src: SKYAD.video, poster: SKYAD.poster, title: 'Our LED banner flown over the crowd at KIIT MUN' }
+  const lead = MUN_RECAP.videos.find((v) => v.src.includes('aerial-lead')) || { src: SKYAD.video, poster: SKYAD.poster, title: 'Our LED banner flown over the crowd at KIIT MUN' }
 
   useEffect(() => {
     const el = videoRef.current

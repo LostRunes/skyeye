@@ -8,27 +8,17 @@ import './events/recap.css'
 
 function Video({ v, featured = false }) {
   const ref = useRef(null)
-  // Featured clip plays (muted) while on screen; the others on tap
+  // Every clip plays on its own (muted, looping) while it's on screen — no player controls
   useEffect(() => {
     const el = ref.current
-    if (!el || !featured || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? el.play().catch(() => {}) : el.pause()), { threshold: 0.35 })
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? el.play().catch(() => {}) : el.pause()), { threshold: 0.25 })
     io.observe(el)
     return () => io.disconnect()
-  }, [featured])
+  }, [])
   return (
     <figure className={`evr-video${featured ? ' is-featured' : ''}${v.tall ? ' is-tall' : ''}`}>
-      <video
-        ref={ref}
-        src={v.src}
-        poster={v.poster}
-        muted={featured}
-        loop={featured}
-        playsInline
-        controls={!featured}
-        preload={featured ? 'metadata' : 'none'}
-        aria-label={v.title}
-      />
+      <video ref={ref} src={v.src} poster={v.poster} muted loop playsInline preload="metadata" aria-label={v.title} />
       <figcaption>
         <span className="material-symbols-outlined" aria-hidden="true">
           videocam
