@@ -406,19 +406,160 @@
   mask-image: linear-gradient(to bottom, #000 30%, transparent);
 }
 
-/* Hero intro brand: sits on the headline, scaled up into the centre at the
-   top of the page and morphs into the headline as you scroll (CadHero.jsx) */
+/* Hero intro brand: a justified "SKY EYE / TECHNOLOGY" mark laid out on the
+   headline, scaled up into the centre at the top of the page and morphed into
+   the headline as you scroll (CadHero.jsx). Sizes are in em so the details
+   scale with it. */
 .cad-hero-content > .cad-hero-brand {
   position: absolute;
   margin: 0;
   max-width: none;
+  display: flex;
+  flex-direction: column;
   white-space: nowrap;
+  text-align: left;
+  line-height: 0.9;
   transform-origin: 0 0;
   will-change: transform, opacity;
   pointer-events: none;
+  isolation: isolate;
+}
+/* soft accent glow behind the mark */
+.cad-hero-brand::before {
+  content: '';
+  position: absolute;
+  inset: -35% -20%;
+  z-index: -1;
+  background:
+    radial-gradient(45% 55% at 62% 58%, color-mix(in srgb, var(--color-secondary) 26%, transparent), transparent 70%),
+    radial-gradient(35% 45% at 30% 30%, color-mix(in srgb, var(--color-primary) 7%, transparent), transparent 70%);
+  filter: blur(0.3em);
+  opacity: 0;
+  animation: cad-brand-fade 1.6s ease 0.4s forwards;
+}
+/* lines whose letters spread edge to edge (justified) */
+.cad-brand-line {
+  display: flex;
+  justify-content: space-between;
+  min-width: 100%;
+}
+.cad-brand-l1 {
+  /* "SKY EYE" stretches to the width of "TECHNOLOGY" */
+  width: 0;
+}
+/* first letter of a new word: a little extra room on top of the even spread */
+.cad-brand-word {
+  margin-left: 0.75em;
+}
+.cad-brand-ch {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.45em) rotateX(-55deg);
+  filter: blur(0.08em);
+  animation: cad-brand-rise 0.95s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.15s + var(--i) * 0.045s) forwards;
+}
+.cad-brand-l1 .cad-brand-ch {
+  color: var(--color-primary);
+}
+/* TECHNOLOGY: cream into the brand orange, with a slow shine sweeping across */
+.cad-brand-l2 {
+  margin-top: 0.04em;
+  background: linear-gradient(
+    100deg,
+    var(--color-primary) 0%,
+    var(--color-primary) 30%,
+    var(--color-secondary) 46%,
+    color-mix(in srgb, var(--color-secondary) 55%, #fff) 50%,
+    var(--color-secondary) 54%,
+    var(--color-primary) 72%,
+    var(--color-primary) 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: cad-brand-shine 7s ease-in-out 1.4s infinite;
+}
+.cad-brand-l2 .cad-brand-ch {
+  color: transparent;
+}
+.cad-brand-kicker,
+.cad-brand-caption {
+  width: 0;
+  min-width: 100%;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--color-on-surface-variant);
+  opacity: 0;
+  animation: cad-brand-fade 1s ease forwards;
+}
+.cad-brand-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-bottom: 0.32em;
+  font-size: 0.085em;
+  color: var(--color-secondary);
+  animation-delay: 0.1s;
+}
+.cad-brand-kicker i {
+  width: 0.7em;
+  height: 0.7em;
+  background: var(--color-secondary);
+  box-shadow: 0 0 1em var(--color-secondary);
+}
+.cad-brand-rule {
+  height: 0.028em;
+  margin-top: 0.2em;
+  background: linear-gradient(90deg, var(--color-secondary), color-mix(in srgb, var(--color-primary) 30%, transparent) 60%, transparent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  animation: cad-brand-draw 1.1s cubic-bezier(0.6, 0, 0.2, 1) 0.9s forwards;
+}
+.cad-brand-caption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.36em;
+  font-size: 0.07em;
+  animation-delay: 1.3s;
+}
+@keyframes cad-brand-rise {
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes cad-brand-fade {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes cad-brand-draw {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes cad-brand-shine {
+  0%,
+  35% {
+    background-position: 100% 0;
+  }
+  70%,
+  100% {
+    background-position: 0% 0;
+  }
 }
 @media (max-width: 760px) {
   .cad-hero-content > .cad-hero-brand {
     text-align: left;
+  }
+  .cad-brand-kicker {
+    font-size: 0.17em;
+    letter-spacing: 0.12em;
+  }
+  .cad-brand-caption {
+    display: none;
   }
 }
