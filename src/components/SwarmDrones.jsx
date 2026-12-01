@@ -3,7 +3,7 @@ import './events/recap.css'
 
 // Swarm drones — many drones flown as one: light shows, shapes and brand logos
 // drawn in the night sky. The hero image is a licensed stock photo until we
-// have footage of our own swarm (credit in src/data/credits.js).
+// have footage of our own swarm. Licence CC BY-SA 4.0: keep the credit line.
 export const SWARM_IMG = (tr = 'w-1600,q-78') => ik('services/swarm-drones.jpg', tr)
 
 const USES = [
@@ -50,7 +50,17 @@ export default function SwarmDrones() {
         </div>
 
         <figure className="swarm-hero">
-          <img src={SWARM_IMG()} alt="A swarm of lit drones flying in formation against the night sky" loading="lazy" />
+          <img src={SWARM_IMG()} alt="Hundreds of lit drones forming a bridge shape in the night sky during a drone light show" loading="lazy" />
+          <figcaption className="swarm-credit">
+            A drone light show (illustration). Photo:{' '}
+            <a href="https://commons.wikimedia.org/wiki/File:Brunei_Fireworks_%26_Drone_Light_Show_2024_70.jpg" target="_blank" rel="noreferrer noopener">
+              Pangalau / Wikimedia Commons
+            </a>
+            ,{' '}
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer noopener">
+              CC BY-SA 4.0
+            </a>
+          </figcaption>
         </figure>
 
         <div className="daas-included">

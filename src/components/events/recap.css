@@ -148,6 +148,7 @@
 .evr-gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: dense;
   gap: 0.6rem;
   margin-top: clamp(2rem, 5vw, 3rem);
 }
@@ -169,6 +170,13 @@
 
 .evr-photo.is-wide {
   grid-column: span 2;
+}
+
+@media (min-width: 720px) {
+  .evr-photo.is-wide {
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
 }
 
 .evr-photo img {
@@ -262,4 +270,16 @@
   width: 100%;
   aspect-ratio: 21 / 9;
   object-fit: cover;
+}
+
+.swarm-credit {
+  padding: 0.55rem 0.8rem;
+  font-size: 12px;
+  color: var(--color-on-surface-variant);
+  background: var(--color-surface-container-low);
+}
+
+.swarm-credit a {
+  color: inherit;
+  text-decoration: underline;
 }
