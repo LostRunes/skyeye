@@ -2,10 +2,12 @@ import { ik } from '../cdn'
 import './founders.css'
 
 // About page: the founders, on the controls.
-// TODO: confirm the names and titles with the team (taken from the contact
-// list) — the photo doesn't say who is on the left and who is on the right,
-// so the names aren't tied to positions.
-const FOUNDERS = ['Jagannath Tripathy', 'Shreyas Mishra']
+// The photo doesn't say who is on the left and who is on the right, so the
+// names aren't tied to positions. TODO: Jayesh's surname.
+const FOUNDERS = [
+  { name: 'Jagannath Tripathy', phone: '+91 84550 41474', tel: '+918455041474' },
+  { name: 'Jayesh', phone: '+91 93135 75148', tel: '+919313575148' },
+]
 
 export default function Founders() {
   return (
@@ -31,10 +33,11 @@ export default function Founders() {
             on client sites and in the classroom.
           </p>
           <ul className="founders-names">
-            {FOUNDERS.map((n) => (
-              <li key={n}>
-                <strong>{n}</strong>
+            {FOUNDERS.map((f) => (
+              <li key={f.name}>
+                <strong>{f.name}</strong>
                 <span>Founder</span>
+                <a href={`tel:${f.tel}`}>{f.phone}</a>
               </li>
             ))}
           </ul>
