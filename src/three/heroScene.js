@@ -26,7 +26,7 @@ const SCAN = [1.0, 2.6] // scanner sweeps top → bottom
 const SPIN = [2.4, 3.4] // props spin up, drone lifts
 const CALLOUTS_AT = 3.0
 // Re-scan cycle, after the intro: dissolve to blueprint, hold, rebuild
-const CYCLE_FROM = 9 // first re-scan this long after load
+const CYCLE_FROM = Infinity // re-scan cycle off: once built it stays a finished, solid drone
 const CYCLE = 12
 const OUT = 1.3 // sweep: solid → blueprint
 const HOLD = 0.8
@@ -45,10 +45,22 @@ export function mountHero(container, { dark = false, labels = [], modelUrl = '/m
   const scene = new THREE.Scene()
   const pmrem = new THREE.PMREMGenerator(renderer)
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
-  const key = new THREE.DirectionalLight(0xffffff, 1.4)
+  scene.environmentIntensity = 1.15
+  // Studio lighting: a soft key, a cool rim from behind-left and a warm brand
+  // rim from behind-right, so the shell and carbon pick up real highlights
+  const key = new THREE.DirectionalLight(0xffffff, 2.1)
   key.position.set(3, 5, 4)
   scene.add(key)
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xb8c2c8, 0.6))
+  const rimCool = new THREE.DirectionalLight(0x9cc4ff, 2.4)
+  rimCool.position.set(-5, 2.5, -4)
+  scene.add(rimCool)
+  const rimWarm = new THREE.DirectionalLight(0xff8a4a, 1.7)
+  rimWarm.position.set(5, 1.5, -3.5)
+  scene.add(rimWarm)
+  const under = new THREE.DirectionalLight(0xffffff, 0.35)
+  under.position.set(0, -4, 2)
+  scene.add(under)
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x30343a, 0.35))
 
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100)
   const rig = new THREE.Group()
@@ -110,17 +122,29 @@ export function mountHero(container, { dark = false, labels = [], modelUrl = '/m
     root.position.sub(box.getCenter(new THREE.Vector3()))
     model.add(root)
     rig.add(model)
-    // Same light restyle as the About page: white arms
-    root.traverse((m) => {
-      if (!m.isMesh || !m.material?.color) return
-      const c = m.material.color
-      if (Math.abs(c.r - 0.31) < 0.06 && Math.abs(c.g - 0.4) < 0.06) c.set(0xe9ecef)
-    })
     const groups = Object.fromEntries(root.children.map((g) => [g.name, g]))
     const partOf = (m) => {
       for (let o = m; o; o = o.parent) if (groups[o.name] === o) return o.name
       return 'airframe'
     }
+    // Real-world finishes instead of the CAD export's flat colours
+    root.traverse((m) => {
+      if (!m.isMesh || !m.material) return
+      const old = Array.isArray(m.material) ? m.material[0] : m.material
+      if (!m.geometry.attributes.normal) m.geometry.computeVertexNormals()
+      const c = (old.color || new THREE.Color(0x888888)).clone()
+      const lum = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b
+      const orange = c.r > 0.6 && c.g < 0.55 && c.b < 0.35
+      const part = partOf(m)
+      let opts
+      if (orange) opts = { color: c, roughness: 0.32, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.1 }
+      else if (part === 'arms') opts = { color: 0x26292e, roughness: 0.34, metalness: 0.35, clearcoat: 1, clearcoatRoughness: 0.14 } // carbon tube
+      else if (part === 'motors') opts = lum > 0.45 ? { color: 0xc9ccd2, roughness: 0.24, metalness: 1 } : { color: 0x3b3f46, roughness: 0.3, metalness: 0.85 } // brushed / anodised metal
+      else if (part === 'props') opts = { color: 0x16181b, roughness: 0.38, metalness: 0.05, clearcoat: 0.7, clearcoatRoughness: 0.25 }
+      else if (part === 'camera') opts = lum < 0.25 ? { color: 0x0d0e10, roughness: 0.16, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05 } : { color: c, roughness: 0.22, metalness: 0.6, clearcoat: 0.8 }
+      else opts = lum > 0.55 ? { color: 0xf3f4f6, roughness: 0.22, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08 } : { color: lum < 0.12 ? 0x1d2024 : c, roughness: 0.38, metalness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.2 } // shell
+      m.material = new THREE.MeshPhysicalMaterial({ ...opts, map: old.map || null, side: old.side, envMapIntensity: 1.2 })
+    })
     prepare(root, partOf)
     groups.props?.children.forEach((obj, i) => props.push({ group: obj, dir: i % 2 ? -1 : 1 }))
 
@@ -348,7 +372,7 @@ export function mountHero(container, { dark = false, labels = [], modelUrl = '/m
     for (const e of edges) {
       const drawn = drawK(e.part)
       const base = 0.85 * drawn
-      e.line.material.opacity = since < 0 ? 0 : 0.05 + (base - 0.05) * wire
+      e.line.material.opacity = since < 0 ? 0 : base * wire
     }
 
     scanner.visible = sweep >= 0

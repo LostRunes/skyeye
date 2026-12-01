@@ -6551,3 +6551,258 @@ html.lenis.rec-snapping {
 .course-full-link:hover .course-full-arrow {
   transform: translate(3px, -3px);
 }
+
+/* ============================================
+   VISIBILITY PASS — "details" buttons and booking forms
+   Every link that leads to more detail is a real outlined button (accent
+   border, arrow, 44px+ tall), and every booking / enquiry form sits in its
+   own panel: accent top edge, heading band, clearly bordered fields and a
+   solid accent submit button. Works in both themes.
+   ============================================ */
+:root {
+  --accent-ink: #ffffff; /* text on a solid accent fill */
+  --form-panel-bg: #ffffff;
+  --form-field-bg: #faf9f7;
+  --form-field-border: #9a9d9d;
+}
+
+:root[data-theme='dark'] {
+  --accent-ink: #0b0b0c;
+  --form-panel-bg: #1a1b1e;
+  --form-field-bg: #0e0e10;
+  --form-field-border: #55575d;
+}
+
+/* ---- Details buttons ---- */
+.hs-more,
+.daas-card-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 2px solid var(--color-secondary);
+  background: color-mix(in srgb, var(--color-secondary) 10%, transparent);
+  color: var(--color-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.daas-card-more .material-symbols-outlined {
+  font-size: 18px;
+  transition: transform 0.25s var(--nav-ease);
+}
+
+.hs-more:hover,
+.daas-card-more:hover {
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--accent-ink);
+}
+
+.daas-card-more:hover .material-symbols-outlined {
+  transform: translateX(3px);
+}
+
+.hs-more:focus-visible,
+.daas-card-more:focus-visible,
+.category-item:focus-visible .cat-arrow-icon,
+.ht-course:focus-visible .ht-arrow {
+  outline: 2px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+/* The card-action row holds two buttons now; let them wrap cleanly */
+.daas-card-actions {
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* Services list rows: the bare arrow becomes a "View details" button */
+.cat-arrow-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 2px solid var(--color-secondary);
+  background: color-mix(in srgb, var(--color-secondary) 10%, transparent);
+  color: var(--color-primary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cat-arrow-icon .material-symbols-outlined {
+  font-size: 18px;
+  transition: transform 0.25s var(--nav-ease);
+}
+
+.category-item:hover .cat-arrow-icon {
+  transform: none;
+  background: var(--color-secondary);
+  color: var(--accent-ink);
+}
+
+.category-item:hover .cat-arrow-icon .material-symbols-outlined {
+  transform: translateX(3px);
+}
+
+.cat-arrow {
+  text-align: left;
+}
+
+@media (min-width: 768px) {
+  .cat-desc {
+    grid-column: span 4;
+  }
+
+  .cat-img-wrap {
+    grid-column: span 2;
+  }
+
+  .cat-arrow {
+    grid-column: span 3;
+    text-align: right;
+  }
+}
+
+/* Home training list: the trailing arrow becomes a square button */
+.ht-arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  border: 2px solid var(--color-secondary);
+  background: color-mix(in srgb, var(--color-secondary) 10%, transparent);
+  color: var(--color-primary);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ht-course:hover .ht-arrow {
+  transform: none;
+  background: var(--color-secondary);
+  color: var(--accent-ink);
+}
+
+/* Gallery panels: the "view" hint reads as a small chip, not stray text */
+.fg-panel-count {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  color: #fff;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* ---- Booking / enquiry form panels ---- */
+.contact-form {
+  border: 1px solid var(--color-outline-variant);
+  border-top: 4px solid var(--color-secondary);
+  background: var(--form-panel-bg);
+  box-shadow: 0 28px 60px -32px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme='dark'] .contact-form {
+  box-shadow: 0 28px 70px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.03);
+}
+
+.form-panel-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)) var(--space-xs);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--color-outline-variant);
+  background: color-mix(in srgb, var(--color-secondary) 9%, transparent);
+}
+
+.contact-form .contact-form-title {
+  color: var(--color-secondary);
+  font-weight: 600;
+}
+
+.form-panel-title {
+  font-family: var(--font-sans);
+  font-size: clamp(22px, 2.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--color-on-surface);
+}
+
+.form-panel-note {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-on-surface-variant);
+}
+
+.contact-form .field span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+}
+
+.contact-form .field input,
+.contact-form .field select,
+.contact-form .field textarea {
+  border: 1px solid var(--form-field-border);
+  background: var(--form-field-bg);
+}
+
+.contact-form .field input:hover,
+.contact-form .field select:hover,
+.contact-form .field textarea:hover {
+  border-color: var(--color-on-surface-variant);
+}
+
+.contact-form .field input:focus,
+.contact-form .field select:focus,
+.contact-form .field textarea:focus {
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-secondary) 25%, transparent);
+}
+
+/* Submit = the one solid accent button in the panel */
+.contact-form .contact-form-actions .btn-request,
+:root[data-theme='dark'] .contact-form .contact-form-actions .btn-request {
+  min-height: 52px;
+  background: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--accent-ink);
+}
+
+.contact-form .contact-form-actions .btn-request:hover,
+:root[data-theme='dark'] .contact-form .contact-form-actions .btn-request:hover {
+  background: var(--color-secondary-container);
+  border-color: var(--color-secondary-container);
+  color: #fff;
+}
+
+.contact-form .contact-form-actions .btn-outline {
+  min-height: 52px;
+  border-color: var(--form-field-border);
+}
+
+@media (max-width: 640px) {
+  .form-panel-head {
+    margin: calc(-1 * var(--space-md)) calc(-1 * var(--space-md)) var(--space-xs);
+    padding: var(--space-md);
+  }
+}

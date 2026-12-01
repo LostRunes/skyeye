@@ -34,9 +34,22 @@ export const cloudFrame = (path, sec = 1, w = 1600) => `${CLD}/so_${sec},w_${w},
 /** Short, compressed hover preview of a clip in Cloudinary's skyeye/video folder. */
 export const previewClip = (name, w = 720) => cloudVideo(`skyeye/video/${name}`, `q_auto:eco,w_${w},du_12,ac_none`)
 
+/**
+ * Our real sky advertising, from KIIT MUN 2026: the photo (LED banner glowing
+ * over the stall lane, lightly sharpened) and the clip of the heavy-lift drone
+ * lifting the banner in front of the crowd.
+ */
+export const SKYAD = {
+  img: (tr = 'w-1200,q-80') => ik('mun2026/skyad-night-04.jpg', `${tr},e-contrast,e-sharpen-40`),
+  // the LED banner hanging front-on under the drone, playing ads, crowd watching
+  video: ik('mun2026/video/skyad-banner-01.mp4', 'orig-true'),
+  poster: ik('mun2026/video/skyad-banner-01.jpg', 'w-900,q-82'),
+  alt: 'Sky Eye LED banner flown by drone over the crowd at KIIT MUN 2026, with students filming it',
+}
+
 /** Clips that the matching card images were taken from (hover to play). */
 export const CLIPS = {
-  skyvertising: clip('led-net-city-live'),
+  skyvertising: SKYAD.video,
   media: previewClip('wedding-aerial'),
   fpv: previewClip('fpv-resort'),
   mapping: previewClip('survey-pothole-ai'),

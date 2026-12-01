@@ -1,0 +1,72 @@
+/* About page: founders (Founders.jsx) */
+.founders {
+  padding: clamp(3.5rem, 8vw, 6rem) 0;
+  border-top: 1px solid var(--color-surface-container-highest);
+}
+
+.founders-grid {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .founders-grid {
+    grid-template-columns: 1fr 1.1fr;
+  }
+}
+
+.founders-photo {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-surface-container-highest);
+  background: var(--color-surface-container);
+}
+
+.founders-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 8 / 9;
+  object-fit: cover;
+  object-position: 50% 70%;
+}
+
+.founders-photo figcaption {
+  padding: 0.7rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--color-on-surface-variant);
+}
+
+.founders-names {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.5rem 0 1.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.founders-names li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-surface-container-highest);
+  border-left: 3px solid var(--color-secondary);
+  background: var(--color-surface-container-low);
+}
+
+.founders-names strong {
+  font-size: 18px;
+  color: var(--color-primary);
+}
+
+.founders-names span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+}

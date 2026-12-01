@@ -141,6 +141,13 @@ function FlyingBanner() {
   return createPortal(<div className="skybanner-fly" ref={layerRef} aria-hidden="true" />, document.body)
 }
 
+/** Just the inline stage (no section chrome), for embedding elsewhere — e.g. the home sky-ad section. */
+export function BannerStage({ className = '' }) {
+  const stageRef = useRef(null)
+  useBannerScene(stageRef, 'inline', 'dark')
+  return <div className={`skybanner-stage ${className}`} ref={stageRef} aria-hidden="true" />
+}
+
 function InlineBanner() {
   const { theme } = useTheme()
   const stageRef = useRef(null)

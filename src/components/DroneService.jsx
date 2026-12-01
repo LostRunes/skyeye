@@ -1,4 +1,4 @@
-import { CLIPS, brochureCrop, photo, poster } from '../cdn'
+import { CLIPS, SKYAD, brochureCrop, photo, poster } from '../cdn'
 import HoverVideo from './HoverVideo'
 
 // Drone as a Service — deliberately generic: what a client gets and which jobs
@@ -22,11 +22,11 @@ const OFFERINGS = [
   {
     id: 'skyvertising',
     video: CLIPS.skyvertising,
-    alt: 'Drone flying an LED banner with the Sky Eye logo over a night skyline',
+    alt: SKYAD.alt,
     title: 'Skyvertising',
     tag: 'Aerial advertising',
     desc: 'Banners and LED displays flown above events, launches and public gatherings.',
-    img: brochureCrop('led-net-city', 'w-760,h-520,fo-auto,q-75'),
+    img: SKYAD.img('w-760,h-520,fo-auto,q-78'),
     link: '#/services/skyvertising',
   },
   {
@@ -159,7 +159,8 @@ export default function DroneService() {
                     </a>
                     {o.link && (
                       <a className="daas-card-more" href={o.link}>
-                        Learn more →
+                        View details
+                        <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                       </a>
                     )}
                   </div>

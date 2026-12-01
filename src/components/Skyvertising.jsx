@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react'
-import { brochureCrop, clip, poster } from '../cdn'
+import { SKYAD, brochureCrop, clip, ik, poster } from '../cdn'
 import useIsMobile from '../hooks/useIsMobile'
 
 // The lead banner photo as a looping "living photo": slow push-in, the drone
 // bobbing, the LEDs breathing and the city lights twinkling. Plays only while
 // on screen; reduced-motion visitors get the still.
-const LEAD_VIDEO = clip('led-net-city-live')
-const LEAD_POSTER = poster('led-net-city-live')
-const LEAD_ALT = 'Heavy-lift drone flying an LED net banner with the Sky Eye Technology logo over a night skyline'
+const LEAD_VIDEO = SKYAD.video
+const LEAD_POSTER = SKYAD.poster
+const LEAD_ALT = 'Our drone-flown LED banner playing ads front-on above the crowd at KIIT MUN 2026'
 
 function LeadVideo() {
   const ref = useRef(null)
@@ -67,29 +67,33 @@ const DIGITAL = [
 ]
 
 const USES = [
-  { img: 'your-ad-here-led', title: 'Brand promotions', desc: 'Make your brand unmissable in the sky.' },
+  { img: 'your-ad-here-led', src: SKYAD.img('w-700,h-520,fo-auto,q-80'), title: 'Brand promotions', desc: 'Make your brand unmissable in the sky.' },
   { img: 'awareness', title: 'Awareness campaigns', desc: 'Spread important messages that reach further.' },
   { img: 'your-ad-here', title: 'Custom advertisements', desc: 'Any brand. Any message. Any size.' },
 ]
 
-// Flights done in Odisha. Add { img, title, place } entries (images on
-// ImageKit) once the photos are shared — the block appears automatically.
-const ODISHA_WORK = []
+// Flights done in Odisha ({ img, title, place }; images on ImageKit).
+const MUN = (name, tr = 'w-900,h-640,fo-auto,q-80') => ik(`mun2026/${name}`, `${tr},e-contrast,e-sharpen-30`)
+const ODISHA_WORK = [
+  { img: MUN('skyad-night-04.jpg'), title: 'LED video banner over the crowd', place: 'KIIT MUN 2026 · Bhubaneswar' },
+  { img: MUN('skyad-night-01.jpg'), title: 'Heavy-lift drone, night flight', place: 'KIIT MUN 2026 · Bhubaneswar' },
+  { img: MUN('video/skyad-03.jpg'), title: 'The banner from above, over the stall row', place: 'KIIT MUN 2026 · Bhubaneswar' },
+]
 
 const WALL = [
   { img: 'sky-is-live', alt: 'LED banner reading "Sky is live" flown above a crowd at dusk' },
   { img: 'your-ad-here-led', alt: 'Glowing "Your ad here" sign carried by a drone over an industrial site' },
   { img: 'flag-flight', alt: 'Drone flying the Indian national flag against a blue sky' },
-  { img: 'phone-promo', alt: 'Drone carrying an illuminated phone-shaped promotional banner at night' },
-  { img: 'awareness', alt: 'Lit "Stop rhino poaching" awareness banner flown at sunset' },
-  { img: 'ai-face', alt: 'Banner with a digital face artwork carried at dusk' },
+  { img: 'mun-big-drone-02', src: ik('mun2026/big-drone-02.jpg', 'w-560,h-700,fo-auto,q-78'), alt: 'Our heavy-lift drone carrying a printed banner over the trees at KIIT MUN 2026' },
+  { img: 'mun-big-drone-03', src: ik('mun2026/big-drone-03.jpg', 'w-560,q-78'), alt: 'The heavy-lift drone at the Sky Eye stall at night, with a crowd around it' },
+  { img: 'mun-skyad-04', src: ik('mun2026/video/skyad-04.jpg', 'w-560,q-80,e-contrast'), alt: 'Sky Eye LED banner high in the night sky over KIIT MUN 2026' },
   { img: 'banner-tow', alt: 'Hexacopter carrying a printed vertical banner' },
   { img: 'vertical-logo', alt: 'Vertical Sky Eye Technology banner lit against a night skyline' },
   { img: 'your-ad-here', alt: 'Drone carrying a printed "Your ad here" banner against a blue sky' },
-  { img: 'led-net-logo', alt: 'Heavy-lift drone flying an LED net with the Sky Eye logo at night' },
+  { img: 'mun-skyad-night-02', src: ik('mun2026/skyad-night-02.jpg', 'w-560,q-78'), alt: 'The team readying the LED banner beside the heavy-lift drone before a night flight at KIIT MUN' },
 ]
 
-function LoopVideo({ name, label }) {
+function LoopVideo({ name, label, src, posterSrc }) {
   const ref = useRef(null)
   const isMobile = useIsMobile()
   useEffect(() => {
@@ -101,8 +105,9 @@ function LoopVideo({ name, label }) {
     io.observe(v)
     return () => io.disconnect()
   }, [isMobile])
-  if (isMobile) return <img src={poster(name)} alt={label} loading="lazy" />
-  return <video ref={ref} src={clip(name)} poster={poster(name)} muted loop playsInline preload="none" aria-label={label} />
+  const still = posterSrc || poster(name)
+  if (isMobile) return <img src={still} alt={label} loading="lazy" />
+  return <video ref={ref} src={src || clip(name)} poster={still} muted loop playsInline preload="none" aria-label={label} />
 }
 
 export default function Skyvertising() {
@@ -165,17 +170,25 @@ export default function Skyvertising() {
         {/* Wall of flights */}
         <div className="sky-wall" role="list">
           <figure className="sky-wall-item sky-wall-item--video" role="listitem">
-            <LoopVideo name="drone-promotion" label="Sky Eye drone carrying a promotional banner" />
-            <figcaption>LIVE FLIGHT · DRONE PROMOTION</figcaption>
+            <LoopVideo
+              src={ik('mun2026/video/logo-flyin.mp4', 'orig-true')}
+              posterSrc={ik('mun2026/video/logo-flyin.jpg', 'w-700,q-82')}
+              label="Our drone flying in with the Sky Eye “Contact us” LED banner at night"
+            />
+            <figcaption>LIVE FLIGHT · KIIT MUN 2026</figcaption>
           </figure>
           {WALL.map((w) => (
             <figure key={w.img} className="sky-wall-item" role="listitem">
-              <img src={brochureCrop(w.img, 'w-560,q-75')} alt={w.alt} loading="lazy" />
+              <img src={w.src || brochureCrop(w.img, 'w-560,q-75')} alt={w.alt} loading="lazy" />
             </figure>
           ))}
           <figure className="sky-wall-item sky-wall-item--video sky-wall-item--video-b" role="listitem">
-            <LoopVideo name="night-drone-crowd" label="Lit drone hovering over a crowd at a night event" />
-            <figcaption>NIGHT SHOW · LIVE CROWD</figcaption>
+            <LoopVideo
+              src={ik('mun2026/video/skyad-03.mp4', 'orig-true')}
+              posterSrc={ik('mun2026/video/skyad-03.jpg', 'w-900,q-80')}
+              label="Our LED banner flown over the crowd and stall row at KIIT MUN 2026, filmed from above"
+            />
+            <figcaption>KIIT MUN 2026 · LIVE CROWD</figcaption>
           </figure>
         </div>
 
@@ -290,7 +303,7 @@ export default function Skyvertising() {
           <div className="sky-uses">
             {USES.map((u) => (
               <figure key={u.img} className="sky-use">
-                <img src={brochureCrop(u.img, 'w-700,q-78')} alt={u.title} loading="lazy" />
+                <img src={u.src || brochureCrop(u.img, 'w-700,q-78')} alt={u.title} loading="lazy" />
                 <figcaption>
                   <h4>{u.title}</h4>
                   <p>{u.desc}</p>
@@ -302,7 +315,7 @@ export default function Skyvertising() {
 
         {/* Sponsorship */}
         <div className="sky-sponsor sky-sponsor--wide">
-          <img src={brochureCrop('led-tower', 'w-900,q-75')} alt="LED banner reading 'For an upgrade?' flown beside a lit residential tower" loading="lazy" />
+          <img src={ik('mun2026/stall-01.jpg', 'w-1000,q-80')} alt="The Sky Eye stall at KIIT MUN 2026, where we were associate sponsor and flew sky advertising" loading="lazy" />
           <div className="sky-sponsor-body">
             <span className="sky-kicker">EVENT SPONSORSHIPS</span>
             <h3 className="sky-h3">Sponsoring an event? Fly it.</h3>
